@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishaan Russel — Computer Science &amp; 3D Creative Technologist</title>
+  <meta name="description" content="Personal portfolio of Ishaan Russel — BSc (Hons) Computer Science student at Heriot-Watt University Dubai, systems programmer, and 3D artist." />
+
+  <!-- Editorial Serif ('Newsreader' & 'Source Serif 4'), Clean Sans ('Inter'), and Technical Mono ('JetBrains Mono') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Source Serif 4', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js (r128) for the seamlessly blended interactive 3D sculpture -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-paper: #FBFBF9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F1EC;
+      --text-ink: #191918;
+      --text-muted: #5C5B57;
+      --border-hairline: #E4E2DC;
+      --border-strong: #C9C6BC;
+      --accent-terracotta: #C25934;
+      --accent-terracotta-hover: #A84826;
+      --shadow-card: 0 2px 10px rgba(25, 25, 24, 0.035);
+      --shadow-card-hover: 0 14px 30px rgba(25, 25, 24, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg-paper: #121211;
+      --bg-surface: #1A1918;
+      --bg-subtle: #22211F;
+      --text-ink: #F2F0EA;
+      --text-muted: #A3A098;
+      --border-hairline: #2B2A27;
+      --border-strong: #42403B;
+      --accent-terracotta: #D96B43;
+      --accent-terracotta-hover: #E57D57;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-card-hover: 0 16px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    html[data-theme="blue"] {
+      --bg-paper: #0B1324;
+      --bg-surface: #121D36;
+      --bg-subtle: #182647;
+      --text-ink: #EDF2FC;
+      --text-muted: #98A9C7;
+      --border-hairline: #22345C;
+      --border-strong: #36508A;
+      --accent-terracotta: #4F8EF7;
+      --accent-terracotta-hover: #6DA3FF;
+      --shadow-card: 0 2px 12px rgba(4, 9, 20, 0.36);
+      --shadow-card-hover: 0 16px 34px rgba(4, 9, 20, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.cloth-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Classic Crisp Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-paper);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+
+    /* Editorial Serif Typography */
+    .editorial-serif {
+      font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
+      font-optical-sizing: auto;
+    }
+
+    /* Solid Classic Surface Cards (Zero Glassmorphism, Zero Gradients) */
+    .classic-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .classic-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .subtle-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Solid Classic Buttons */
+    .btn-solid-primary {
+      background-color: var(--text-ink);
+      color: var(--bg-paper);
+      border: 1px solid var(--text-ink);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-solid-primary:hover {
+      background-color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-solid-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-ink);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-solid-secondary:hover {
+      border-color: var(--text-ink);
+      background-color: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    /* Top Solid Editorial Header */
+    .classic-header {
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-ink);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      background-color: var(--accent-terracotta);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Clean Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Layer 1: Full-Viewport Cloth Physics Curtain Overlay */
+    #cloth-layer {
+      position: fixed;
+      inset: 0;
+      top: 64px;
+      z-index: 35;
+      pointer-events: auto;
+      touch-action: none;
+    }
+
+    @media (max-width: 767px) {
+      #cloth-layer {
+        top: 101px;
+      }
+    }
+
+    #cloth-layer.is-revealed {
+      pointer-events: none;
+    }
+
+    #cloth-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #cloth-canvas.is-grabbing {
+      cursor: grabbing;
+    }
+
+    /* Interactive 3D Viewport positioned over the Hero 3D slot when cloth is closed */
+    #three-proxy-zone {
+      position: fixed;
+      z-index: 36;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #three-proxy-zone:active {
+      cursor: grabbing;
+    }
+
+    #three-proxy-zone.hidden-zone {
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Right-Edge Tactile Pull Handle on Cover Page */
+    #cloth-edge-handle {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 37;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      padding: 14px 12px;
+      box-shadow: -4px 4px 16px rgba(25, 25, 24, 0.06);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.25s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    #cloth-edge-handle:hover {
+      border-color: var(--accent-terracotta);
+      transform: translateY(-50%) translateX(-3px);
+    }
+
+    #cloth-edge-handle.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Left-Edge Restore Cover Tab once Layer 2 is Revealed */
+    #restore-cloth-tab {
+      position: fixed;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%) translateX(-100%);
+      z-index: 38;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 12px;
+      box-shadow: 4px 4px 16px rgba(25, 25, 24, 0.06);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+
+    #restore-cloth-tab.is-visible {
+      transform: translateY(-50%) translateX(0);
+    }
+
+    #restore-cloth-tab:hover {
+      border-color: var(--accent-terracotta);
+    }
+
+    /* Top Reading Progress Hairline */
+    #reading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: var(--accent-terracotta);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Full-Viewport First Page Gate (Intro Screen) */
+    body.intro-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    #intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: crosshair;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #intro-gate.shattering {
+      background-color: transparent !important;
+      pointer-events: none;
+    }
+
+    #intro-gate.hidden-gate {
+      display: none;
+    }
+
+    /* Fullscreen Procedural Bullet-Impact & Falling Glass Shards Canvas */
+    #shatter-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 55;
+      pointer-events: none;
+    }
+
+    /* Subtle Kinetic Micro-Shake on Bullet Impact */
+    @keyframes bulletImpactShake {
+      0% { transform: translate(0, 0); }
+      18% { transform: translate(-5px, 4px); }
+      36% { transform: translate(5px, -3px); }
+      54% { transform: translate(-3px, -2px); }
+      72% { transform: translate(3px, 2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .impact-shake {
+      animation: bulletImpactShake 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="intro-locked selection:bg-[#C25934]/20">
+
+  <!-- Thin Solid Terracotta Scroll Progress Line -->
+  <div id="reading-bar" aria-hidden="true"></div>
+
+  <!-- Procedural Bullet-Impact Fracture & Falling Shards Canvas -->
+  <canvas id="shatter-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       FIRST PAGE GATE: LOCKED 100VH EDITORIAL HERO + 3D SCULPTURE
+       Click anywhere on the glass surface to trigger bullet impact
+  ========================================================== -->
+  <section id="intro-gate" aria-label="Introductory Screen — Click anywhere to break through">
+    <!-- Top Minimal Bar inside Intro Gate -->
+    <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between border-b border-[var(--border-hairline)]">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent-terracotta)]"></span>
+        <span class="editorial-serif text-lg font-medium tracking-tight">Portfolio</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)]">
+          [ Protective Glass Pane &bull; Click to Fracture ]
+        </span>
+        <button id="intro-theme-toggle" type="button" aria-label="Cycle Theme: Light, Deep Blue, Dark"
+                class="btn-solid-secondary px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-2 cursor-pointer">
+          <span id="intro-theme-indicator" class="w-2 h-2 rounded-full bg-[#191918]"></span>
+          <span id="intro-theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Editorial Identity + Seamlessly Blended 3D Sculpture -->
+    <div id="intro-content-wrapper" class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-6 my-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        <!-- Left: Name + Intro + Institution Metadata -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            <span class="w-2 h-2 rounded-full bg-[#C25934]"></span>
+            <span>Computer Science &mdash; Dubai, UAE</span>
+          </div>
+
+          <h1 class="editorial-serif text-5xl sm:text-7xl lg:text-[5.25rem] font-normal tracking-[-0.025em] leading-[1.02]">
+            Ishaan Russel
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
+            Year 2 <strong class="font-medium text-[var(--text-ink)]">BSc (Hons) Computer Science</strong> student at Heriot-Watt University Dubai. I engineer clean systems software in <span class="text-[var(--text-ink)]">C &amp; Python</span>, build interactive game architectures in <span class="text-[var(--text-ink)]">Unreal Engine 5</span>, and model, rig, and animate 3D assets in <span class="text-[var(--text-ink)]">Blender</span>.
+          </p>
+
+          <!-- Clean Hairline Metadata Table (Institution & Core Details) -->
+          <div class="pt-5 border-t border-[var(--border-hairline)] grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">Field</p>
+              <p class="text-sm font-medium mt-1">BSc (Hons) CS</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">Institution</p>
+              <p class="text-sm font-medium mt-1">Heriot-Watt Dubai</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">Location</p>
+              <p class="text-sm font-medium mt-1">Dubai, UAE</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">Focus</p>
+              <p class="text-sm font-medium mt-1">3D &amp; Systems</p>
+            </div>
+          </div>
+
+          <!-- Editorial Click-to-Shatter Cue -->
+          <div class="pt-3 flex items-center gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-ink)]">
+              <span class="w-2 h-2 rounded-full bg-[#C25934]"></span>
+              <span>CLICK ANYWHERE ON THE GLASS TO SHATTER &amp; ENTER</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Seamlessly Blended Interactive 3D Sculpture (Mounted here initially, then moves cleanly to main page) -->
+        <div class="lg:col-span-5 flex flex-col items-center" id="intro-3d-slot">
+          <div id="three-viewport" class="w-full h-[300px] sm:h-[400px]" title="Drag to orbit the 3D sculpture; click elsewhere on the glass to shatter"></div>
+          <div id="three-controls" class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-[var(--text-muted)] -mt-1">
+            <span>DRAG TO ORBIT &bull; SCROLL TO ZOOM</span>
+            <span>&middot;</span>
+            <button id="toggle-wireframe" type="button" class="underline underline-offset-4 hover:text-[var(--text-ink)] transition cursor-pointer">
+              WIREFRAME: OFF
+            </button>
+            <span>&middot;</span>
+            <button id="reset-3d-view" type="button" class="underline underline-offset-4 hover:text-[var(--text-ink)] transition cursor-pointer">
+              RESET VIEW
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Hairline Status Strip inside Intro Gate -->
+    <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-4 border-t border-[var(--border-hairline)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+      <span>00 / ENTRANCE GATE</span>
+      <span>TAP OR CLICK ANYWHERE TO FRACTURE SURFACE</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TOP CLASSIC EDITORIAL NAVIGATION BAR (MAIN PORTFOLIO)
+  ========================================================== -->
+  <header class="classic-header sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent-terracotta)]"></span>
+        <span class="editorial-serif text-lg font-medium tracking-tight">Portfolio</span>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-xs font-mono">
+        <button type="button" data-target="about" class="nav-link active cursor-pointer">01. About</button>
+        <button type="button" data-target="projects" class="nav-link cursor-pointer">02. Projects</button>
+        <button type="button" data-target="sketchfab" class="nav-link cursor-pointer">03. 3D &amp; Sketchfab</button>
+        <button type="button" data-target="connect" class="nav-link cursor-pointer">04. Socials</button>
+      </nav>
+
+      <!-- Right Controls: Replay Glass & 3-Way Theme Switcher -->
+      <div class="flex items-center gap-2.5">
+        <button id="replay-intro-btn" type="button" title="Restore the glass pane and replay the bullet shatter intro"
+                class="btn-solid-secondary px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 cursor-pointer">
+          <span>Replay Glass</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Cycle Theme: Light, Deep Blue, Dark"
+                class="btn-solid-secondary px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-2 cursor-pointer">
+          <span id="theme-indicator" class="w-2 h-2 rounded-full bg-[#191918]"></span>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <nav aria-label="Mobile Navigation" class="md:hidden border-t border-[var(--border-hairline)] px-5 py-2 flex items-center justify-between text-[11px] font-mono">
+      <button type="button" data-target="about" class="nav-link active cursor-pointer">01. About</button>
+      <button type="button" data-target="projects" class="nav-link cursor-pointer">02. Projects</button>
+      <button type="button" data-target="sketchfab" class="nav-link cursor-pointer">03. 3D</button>
+      <button type="button" data-target="connect" class="nav-link cursor-pointer">04. Socials</button>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN PORTFOLIO CONTENT (REVEALED AFTER GLASS SHATTERS)
+  ========================================================== -->
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-24 space-y-24 sm:space-y-32">
+
+    <!-- =========================================================
+         HERO / 01. ABOUT & DISCIPLINES
+    ========================================================== -->
+    <section id="about" class="scroll-mt-24 space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Editorial Bio -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#C25934]">
+            <span>01 / About &amp; Overview</span>
+          </div>
+
+          <h2 class="editorial-serif text-4xl sm:text-6xl font-normal tracking-[-0.02em] leading-[1.06]">
+            Ishaan Russel
+          </h2>
+
+          <p class="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
+            Year 2 <strong class="font-medium text-[var(--text-ink)]">BSc (Hons) Computer Science</strong> student at Heriot-Watt University Dubai. I engineer clean systems software in <span class="text-[var(--text-ink)]">C &amp; Python</span>, build interactive game architectures in <span class="text-[var(--text-ink)]">Unreal Engine 5</span>, and model, rig, and animate 3D assets in <span class="text-[var(--text-ink)]">Blender</span>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer"
+               class="btn-solid-primary px-5 py-2.5 rounded-lg text-xs font-mono inline-flex items-center gap-2">
+              <span>LAUNCH UNIVERSAL VIEWER</span>
+              <span>&nearr;</span>
+            </a>
+            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer"
+               class="btn-solid-secondary px-5 py-2.5 rounded-lg text-xs font-mono inline-flex items-center gap-2">
+              <span>SKETCHFAB (@1SHXXN)</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Seamless Interactive 3D Sculpture Column (Receives 3D Canvas on Shatter) -->
+        <div class="lg:col-span-5 flex flex-col items-center" id="main-3d-slot"></div>
+      </div>
+
+      <!-- Three Core Pillars (Tilt on Hover Boxes) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Pillar 1 -->
+        <article class="tilt-box classic-card rounded-xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+              <span>I. SYSTEMS &amp; ALGORITHMS</span>
+              <span>C / PYTHON</span>
+            </div>
+            <h3 class="editorial-serif text-2xl font-medium">
+              Low-Level Precision &amp; Logic
+            </h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              Writing deterministic, memory-aware software in C alongside rapid algorithmic tooling and automated data pipelines in Python with a focus on clean architecture.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap gap-2 text-xs font-mono">
+            <span class="subtle-box px-2.5 py-1 rounded">C</span>
+            <span class="subtle-box px-2.5 py-1 rounded">Python</span>
+            <span class="subtle-box px-2.5 py-1 rounded">Data Structures</span>
+          </div>
+        </article>
+
+        <!-- Pillar 2 -->
+        <article class="tilt-box classic-card rounded-xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+              <span>II. REAL-TIME 3D &amp; ENGINES</span>
+              <span>UE5 / BLENDER</span>
+            </div>
+            <h3 class="editorial-serif text-2xl font-medium">
+              Interactive Worlds &amp; Rigged Assets
+            </h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              Modeling clean quad-topology meshes, rigging custom skeletal armatures, authoring PBR textures in Blender, and integrating modular gameplay systems inside Unreal Engine 5.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap gap-2 text-xs font-mono">
+            <span class="subtle-box px-2.5 py-1 rounded">Unreal Engine 5</span>
+            <span class="subtle-box px-2.5 py-1 rounded">Blender</span>
+            <span class="subtle-box px-2.5 py-1 rounded">Rigging</span>
+          </div>
+        </article>
+
+        <!-- Pillar 3 -->
+        <article class="tilt-box classic-card rounded-xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+              <span>III. WEB &amp; TOOLING</span>
+              <span>CLIENT-SIDE</span>
+            </div>
+            <h3 class="editorial-serif text-2xl font-medium">
+              Zero-Bloat Browser Utilities
+            </h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+              Designing fast, self-contained browser applications that run locally without server dependencies, combining WebGL graphics, interactive UI physics, and client-side code execution.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap gap-2 text-xs font-mono">
+            <span class="subtle-box px-2.5 py-1 rounded">JavaScript</span>
+            <span class="subtle-box px-2.5 py-1 rounded">Three.js</span>
+            <span class="subtle-box px-2.5 py-1 rounded">WebGL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 / FEATURED WORK & VIBECODED PROJECTS
+    ========================================================== -->
+    <section id="projects" class="reveal-section scroll-mt-24 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="text-xs font-mono uppercase tracking-[0.16em] text-[#C25934]">02 / Featured Work</p>
+          <h2 class="editorial-serif text-3xl sm:text-5xl font-normal tracking-tight">
+            Vibecoded Applications &amp; Builds
+          </h2>
+        </div>
+        <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener noreferrer"
+           class="btn-solid-secondary px-4 py-2 rounded-lg text-xs font-mono inline-flex items-center gap-2 self-start md:self-auto">
+          <span>GITHUB.COM/ISHAANRUSSEL</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+
+      <!-- Featured Spotlight Card: Universal File Viewer -->
+      <article class="tilt-box classic-card rounded-xl p-7 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Narrative -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded bg-[#C25934] text-white">FEATURED PROJECT</span>
+              <span class="subtle-box px-2.5 py-1 rounded text-[var(--text-muted)]">OFFLINE-FIRST &bull; ZERO UPLOADS</span>
+            </div>
+
+            <h3 class="editorial-serif text-3xl sm:text-4xl font-medium tracking-tight">
+              Universal File Viewer
+            </h3>
+
+            <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+              Opens <strong class="font-medium text-[var(--text-ink)]">212 file formats</strong> privately in your browser—files never leave your device, and nothing is uploaded, tracked, or sold. Even unknown formats open cleanly as text or hex views, complete with up to 12 remembered tabs, live HTML/CSS split previews, in-place editing, and 6 switchable themes (including Warm, Claude, Deep Blue, and OLED Dark).
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+              <div class="subtle-box rounded-lg p-3.5">
+                <p class="text-xs font-mono text-[#C25934]">212 FORMATS</p>
+                <p class="text-xs text-[var(--text-muted)] mt-1">Docs, EPUB/PDF/manga readers, code, media &amp; hex fallback</p>
+              </div>
+              <div class="subtle-box rounded-lg p-3.5">
+                <p class="text-xs font-mono text-[#C25934]">SANDBOXED REPL</p>
+                <p class="text-xs text-[var(--text-muted)] mt-1">Python, JS, Lua &amp; Ruby workers with loop kill-switch</p>
+              </div>
+              <div class="subtle-box rounded-lg p-3.5 col-span-2 sm:col-span-1">
+                <p class="text-xs font-mono text-[#C25934]">3D &amp; MEDIA TOOLS</p>
+                <p class="text-xs text-[var(--text-muted)] mt-1">.glb/.gltf/.fbx/.obj viewport, MKV-to-MP4 &amp; audio/image edits</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer"
+                 class="btn-solid-primary px-5 py-2.5 rounded-lg text-xs font-mono inline-flex items-center gap-2">
+                <span>OPEN LIVE APP</span>
+                <span>&nearr;</span>
+              </a>
+              <button type="button" data-copy-url="https://ishaanrussel.github.io/universal-viewer/"
+                      class="copy-btn btn-solid-secondary px-4 py-2.5 rounded-lg text-xs font-mono cursor-pointer">
+                <span class="copy-label">COPY URL</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Classic Inspector Preview Window -->
+          <div class="lg:col-span-6">
+            <div class="subtle-box rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border-hairline)]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]"></span>
+                </div>
+                <span class="text-[11px] font-mono text-[var(--text-muted)] truncate">
+                  ishaanrussel.github.io/universal-viewer
+                </span>
+                <span class="text-[11px] font-mono text-[#C25934]">LOCAL</span>
+              </div>
+
+              <!-- Interactive File Tab Switcher -->
+              <div class="flex items-center gap-1.5 mb-3" id="inspector-tabs">
+                <button type="button" data-tab="python" class="inspector-tab px-3 py-1 rounded text-xs font-mono bg-[var(--text-ink)] text-[var(--bg-paper)] cursor-pointer">
+                  sandbox_repl.py
+                </button>
+                <button type="button" data-tab="json" class="inspector-tab px-3 py-1 rounded text-xs font-mono bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-hairline)] cursor-pointer">
+                  manifest.json
+                </button>
+                <button type="button" data-tab="csv" class="inspector-tab px-3 py-1 rounded text-xs font-mono bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-hairline)] cursor-pointer">
+                  engines.csv
+                </button>
+              </div>
+
+              <div class="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-4 font-mono text-xs leading-relaxed overflow-x-auto">
+                <pre id="inspector-code" class="text-[var(--text-ink)]"><code># Universal File Viewer — Sandboxed Worker + REPL
+def inspect_capabilities(formats: int = 212) -> dict:
+    return {
+        "supported_formats": formats,
+        "runtimes": ["Python", "JavaScript", "Lua", "Ruby"],
+        "3d_viewport": [".glb", ".gltf", ".fbx", ".obj"],
+        "readers": ["EPUB", "PDF", "Manga RTL"],
+        "uploads_or_tracking": False
+    }
+
+print(inspect_capabilities())</code></pre>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+                <span id="inspector-meta">UTF-8 &bull; Sandboxed Worker + Interactive REPL</span>
+                <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer"
+                   class="text-[#C25934] hover:underline">
+                  Inspect your files &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Feature Matrix Strip inside Universal File Viewer Card -->
+        <div class="mt-8 pt-7 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="space-y-1">
+            <p class="font-mono text-[var(--text-ink)] font-medium">Reader &amp; Manga Modes</p>
+            <p class="text-[var(--text-muted)] leading-relaxed">Continuous scroll, single/double spread, right-to-left manga, autoscroll, quote bookmarks &amp; persistent rich-text Notes.</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-mono text-[var(--text-ink)] font-medium">Media &amp; Image Suite</p>
+            <p class="text-[var(--text-muted)] leading-relaxed">Audio speed/gain &amp; WAV export, video frame capture, in-page MKV-to-MP4 repair, JPEG XL decoding &amp; image transforms.</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-mono text-[var(--text-ink)] font-medium">Interactive 3D &amp; Live HTML</p>
+            <p class="text-[var(--text-muted)] leading-relaxed">Orbit/pan/zoom .glb, .gltf, .fbx &amp; .obj models in shaded, matcap, or wireframe views; split-pane HTML/CSS live preview.</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-mono text-[var(--text-ink)] font-medium">Offline &amp; Keyboard-First</p>
+            <p class="text-[var(--text-muted)] leading-relaxed">Every format engine ships inside one offline file. Shortcuts for open, save, reader paging &amp; an offline/Spotify music dock.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         03 / 3D MODELING & SKETCHFAB SHOWCASE (@1shxxn)
+    ========================================================== -->
+    <section id="sketchfab" class="reveal-section scroll-mt-24 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="text-xs font-mono uppercase tracking-[0.16em] text-[#C25934]">03 / 3D &amp; Modeling</p>
+          <h2 class="editorial-serif text-3xl sm:text-5xl font-normal tracking-tight">
+            Sketchfab &amp; 3D Asset Craft
+          </h2>
+        </div>
+        <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer"
+           class="btn-solid-primary px-5 py-2.5 rounded-lg text-xs font-mono inline-flex items-center gap-2 self-start md:self-auto">
+          <span>SKETCHFAB.COM/1SHXXN</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="tilt-box classic-card rounded-xl p-7 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+            <span>TOPOLOGY &amp; RIGGING</span>
+            <span>@1SHXXN</span>
+          </div>
+          <h3 class="editorial-serif text-2xl font-medium">
+            Clean Geometry &amp; Skeletal Armatures
+          </h3>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+            Every asset published to my Sketchfab profile is modeled in Blender with clean edge flow, non-overlapping UV islands, and custom skeletal rigs prepared for animation cycles and real-time game engine import.
+          </p>
+          <div class="pt-2">
+            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-mono text-[#C25934] hover:underline inline-flex items-center gap-1">
+              <span>Inspect 3D Models in Browser</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="tilt-box classic-card rounded-xl p-7 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+            <span>SHADING &amp; EXPORT</span>
+            <span>BLENDER &rarr; UE5</span>
+          </div>
+          <h3 class="editorial-serif text-2xl font-medium">
+            PBR Materials &amp; Engine Integration
+          </h3>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+            Authoring physically based albedo, metallic, roughness, and normal maps so models render consistently across Sketchfab&rsquo;s real-time WebGL viewport and Unreal Engine 5 scenes.
+          </p>
+          <div class="pt-2">
+            <button type="button" data-copy-url="https://sketchfab.com/1shxxn"
+                    class="copy-btn text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-ink)] underline underline-offset-4 cursor-pointer">
+              <span class="copy-label">Copy Sketchfab Profile URL</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 / CONNECT & SOCIALS DIRECTORY (TILT-ON-HOVER BOXES)
+    ========================================================== -->
+    <section id="connect" class="reveal-section scroll-mt-24 space-y-10">
+      <div class="space-y-2">
+        <p class="text-xs font-mono uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">04 / Connect</p>
+        <h2 class="editorial-serif text-3xl sm:text-5xl font-normal tracking-tight">
+          Socials &amp; Websites
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1: Sketchfab -->
+        <div class="tilt-box classic-card rounded-xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono text-[var(--accent-terracotta)]">3D PORTFOLIO</span>
+            <h3 class="editorial-serif text-2xl font-medium">Sketchfab</h3>
+            <p class="text-xs font-mono text-[var(--text-muted)]">sketchfab.com/1shxxn</p>
+            <p class="text-sm text-[var(--text-muted)] pt-1">
+              Interactive 3D models, rigged characters, and hard-surface Blender assets.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer"
+               class="btn-solid-primary flex-1 py-2.5 px-4 rounded-lg text-xs font-medium text-center">
+              Visit Sketchfab &nearr;
+            </a>
+            <button type="button" data-copy-url="https://sketchfab.com/1shxxn" aria-label="Copy Sketchfab Link"
+                    class="copy-btn btn-solid-secondary py-2.5 px-3 rounded-lg text-xs font-mono cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Universal File Viewer -->
+        <div class="tilt-box classic-card rounded-xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono text-[var(--accent-terracotta)]">WEB APPLICATION</span>
+            <h3 class="editorial-serif text-2xl font-medium">Universal File Viewer</h3>
+            <p class="text-xs font-mono text-[var(--text-muted)] truncate">ishaanrussel.github.io/universal-viewer</p>
+            <p class="text-sm text-[var(--text-muted)] pt-1">
+              Offline-first browser utility opening 212 formats privately with sandboxed code runners, 3D model viewports, and media tools.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer"
+               class="btn-solid-primary flex-1 py-2.5 px-4 rounded-lg text-xs font-medium text-center">
+              Open App &nearr;
+            </a>
+            <button type="button" data-copy-url="https://ishaanrussel.github.io/universal-viewer/" aria-label="Copy Universal Viewer Link"
+                    class="copy-btn btn-solid-secondary py-2.5 px-3 rounded-lg text-xs font-mono cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: GitHub -->
+        <div class="tilt-box classic-card rounded-xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono text-[var(--accent-terracotta)]">REPOSITORIES</span>
+            <h3 class="editorial-serif text-2xl font-medium">GitHub</h3>
+            <p class="text-xs font-mono text-[var(--text-muted)]">github.com/ishaanrussel</p>
+            <p class="text-sm text-[var(--text-muted)] pt-1">
+              Source code, systems programming exercises, and web deployments.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener noreferrer"
+               class="btn-solid-primary flex-1 py-2.5 px-4 rounded-lg text-xs font-medium text-center">
+              Visit GitHub &nearr;
+            </a>
+            <button type="button" data-copy-url="https://github.com/ishaanrussel" aria-label="Copy GitHub Link"
+                    class="copy-btn btn-solid-secondary py-2.5 px-3 rounded-lg text-xs font-mono cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: LinkedIn -->
+        <div class="tilt-box classic-card rounded-xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono text-[var(--accent-terracotta)]">NETWORK</span>
+            <h3 class="editorial-serif text-2xl font-medium">LinkedIn</h3>
+            <p class="text-xs font-mono text-[var(--text-muted)] truncate">linkedin.com/in/ishaan-r-3284a0230</p>
+            <p class="text-sm text-[var(--text-muted)] pt-1">
+              Academic background, computer science milestones, and professional network.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener noreferrer"
+               class="btn-solid-primary flex-1 py-2.5 px-4 rounded-lg text-xs font-medium text-center">
+              Connect &nearr;
+            </a>
+            <button type="button" data-copy-url="https://www.linkedin.com/in/ishaan-r-3284a0230/" aria-label="Copy LinkedIn Link"
+                    class="copy-btn btn-solid-secondary py-2.5 px-3 rounded-lg text-xs font-mono cursor-pointer">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CLASSIC EDITORIAL FOOTER
+    ========================================================== -->
+    <footer class="pt-10 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+      <div class="flex items-center gap-2.5">
+        <span class="editorial-serif text-base text-[var(--text-ink)]">Ishaan Russel</span>
+        <span>&bull;</span>
+        <span class="font-mono">BSc (Hons) Computer Science &mdash; Dubai, UAE</span>
+      </div>
+
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-ink)] transition">Sketchfab</a>
+        <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-ink)] transition">Universal Viewer</a>
+        <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-ink)] transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-ink)] transition">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Solid Classic Notification Toast -->
+  <div id="classic-toast" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="bg-[var(--text-ink)] text-[var(--bg-paper)] px-4 py-2.5 rounded-lg text-xs font-mono shadow-lg flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-terracotta)]"></span>
+      <span id="classic-toast-text">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE LOGIC: BULLET-IMPACT SHATTER, THREE.JS, TILT & NAV
+  ========================================================== -->
+  <script>
+    window.addEventListener('load', () => {
+      /* -----------------------------------------------------------
+         1. 3-Way Theme Toggle: Light Mode / Deep Blue Mode / Dark Mode
+      ----------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIndicator = document.getElementById('theme-indicator');
+      const introThemeToggleBtn = document.getElementById('intro-theme-toggle');
+      const introThemeLabel = document.getElementById('intro-theme-label');
+      const introThemeIndicator = document.getElementById('intro-theme-indicator');
+
+      const themes = ['light', 'blue', 'dark'];
+      let themeIndex = 0;
+      let currentTheme = 'light';
+      let threeSceneMaterials = null;
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        themeIndex = themes.indexOf(theme);
+
+        if (theme === 'blue') {
+          htmlEl.setAttribute('data-theme', 'blue');
+          themeLabel.textContent = 'Deep Blue';
+          themeIndicator.style.backgroundColor = '#4F8EF7';
+          if (introThemeLabel) introThemeLabel.textContent = 'Deep Blue';
+          if (introThemeIndicator) introThemeIndicator.style.backgroundColor = '#4F8EF7';
+        } else if (theme === 'dark') {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeLabel.textContent = 'Dark';
+          themeIndicator.style.backgroundColor = '#F2F0EA';
+          if (introThemeLabel) introThemeLabel.textContent = 'Dark';
+          if (introThemeIndicator) introThemeIndicator.style.backgroundColor = '#F2F0EA';
+        } else {
+          htmlEl.removeAttribute('data-theme');
+          themeLabel.textContent = 'Light';
+          themeIndicator.style.backgroundColor = '#191918';
+          if (introThemeLabel) introThemeLabel.textContent = 'Light';
+          if (introThemeIndicator) introThemeIndicator.style.backgroundColor = '#191918';
+        }
+
+        if (threeSceneMaterials) {
+          if (theme === 'blue') {
+            threeSceneMaterials.coreMat.color.setHex(0xDCE6FA);
+            threeSceneMaterials.wireMat.color.setHex(0x4F8EF7);
+            threeSceneMaterials.ringMat.color.setHex(0x526D9E);
+          } else if (theme === 'dark') {
+            threeSceneMaterials.coreMat.color.setHex(0xEAE6DC);
+            threeSceneMaterials.wireMat.color.setHex(0xD96B43);
+            threeSceneMaterials.ringMat.color.setHex(0x6E6B63);
+          } else {
+            threeSceneMaterials.coreMat.color.setHex(0x262523);
+            threeSceneMaterials.wireMat.color.setHex(0xC25934);
+            threeSceneMaterials.ringMat.color.setHex(0x8F8C82);
+          }
+        }
+      }
+
+      function cycleTheme() {
+        const nextIndex = (themeIndex + 1) % themes.length;
+        applyTheme(themes[nextIndex]);
+      }
+
+      themeToggleBtn.addEventListener('click', cycleTheme);
+
+      if (introThemeToggleBtn) {
+        introThemeToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          cycleTheme();
+        });
+      }
+
+      /* -----------------------------------------------------------
+         1B. Procedural Bullet-Impact Glass Shatter Transition
+      ----------------------------------------------------------- */
+      const introGate = document.getElementById('intro-gate');
+      const introContentWrapper = document.getElementById('intro-content-wrapper');
+      const shatterCanvas = document.getElementById('shatter-canvas');
+      const replayIntroBtn = document.getElementById('replay-intro-btn');
+      const intro3dSlot = document.getElementById('intro-3d-slot');
+      const main3dSlot = document.getElementById('main-3d-slot');
+      const threeViewportEl = document.getElementById('three-viewport');
+      const threeControlsEl = document.getElementById('three-controls');
+
+      let gateState = 'locked'; // 'locked' | 'cracking' | 'shattering' | 'unlocked'
+      let didDrag3D = false;
+
+      // Soothing, warm crystalline wind-chime / delicate glass resonance audio
+      function playGlassShatterAudio() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          // Gentle low-pass filter to keep every harmonic silky and warm
+          const warmFilter = ctx.createBiquadFilter();
+          warmFilter.type = 'lowpass';
+          warmFilter.frequency.setValueAtTime(2400, now);
+          warmFilter.Q.setValueAtTime(0.7, now);
+          warmFilter.connect(ctx.destination);
+
+          // Soft resonant glass bell chord (E5, G#5, B5, D#6, F#6) with staggered gentle swells
+          const notes = [
+            { freq: 659.25, delay: 0.00, gain: 0.075, dur: 1.45 },
+            { freq: 830.61, delay: 0.04, gain: 0.065, dur: 1.55 },
+            { freq: 987.77, delay: 0.09, gain: 0.055, dur: 1.65 },
+            { freq: 1244.51, delay: 0.14, gain: 0.042, dur: 1.75 },
+            { freq: 1479.98, delay: 0.20, gain: 0.032, dur: 1.85 },
+          ];
+
+          notes.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const env = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + n.delay);
+            // Subtle warm vibrato glide
+            osc.frequency.exponentialRampToValueAtTime(n.freq * 1.003, now + n.delay + n.dur);
+
+            env.gain.setValueAtTime(0.0001, now + n.delay);
+            env.gain.linearRampToValueAtTime(n.gain, now + n.delay + 0.025);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + n.delay + n.dur);
+
+            osc.connect(env);
+            env.connect(warmFilter);
+            osc.start(now + n.delay);
+            osc.stop(now + n.delay + n.dur + 0.05);
+          });
+
+          // Soft airy whoosh as shards gently disperse
+          const bufferSize = Math.floor(ctx.sampleRate * 0.55);
+          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const t = i / bufferSize;
+            const smoothEnv = Math.sin(t * Math.PI) * Math.pow(1 - t, 1.4);
+            data[i] = (Math.random() * 2 - 1) * smoothEnv;
+          }
+
+          const airNoise = ctx.createBufferSource();
+          airNoise.buffer = noiseBuffer;
+
+          const airFilter = ctx.createBiquadFilter();
+          airFilter.type = 'bandpass';
+          airFilter.frequency.setValueAtTime(680, now);
+          airFilter.frequency.exponentialRampToValueAtTime(360, now + 0.55);
+          airFilter.Q.setValueAtTime(1.8, now);
+
+          const airGain = ctx.createGain();
+          airGain.gain.setValueAtTime(0.055, now);
+          airGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+          airNoise.connect(airFilter);
+          airFilter.connect(airGain);
+          airGain.connect(ctx.destination);
+          airNoise.start(now);
+        } catch (_) {}
+      }
+
+      function mount3DViewportTo(targetSlot) {
+        if (!targetSlot || !threeViewportEl || !threeControlsEl) return;
+        targetSlot.appendChild(threeViewportEl);
+        targetSlot.appendChild(threeControlsEl);
+        window.dispatchEvent(new Event('resize'));
+      }
+
+      function triggerBulletShatter(impactX, impactY) {
+        if (gateState !== 'locked' || !shatterCanvas || !introGate) return;
+        gateState = 'cracking';
+
+        playGlassShatterAudio();
+
+        introGate.classList.add('impact-shake');
+        setTimeout(() => introGate.classList.remove('impact-shake'), 300);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        shatterCanvas.width = W * dpr;
+        shatterCanvas.height = H * dpr;
+        const ctx = shatterCanvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const bgSurface = currentTheme === 'blue' ? '#0B1324' : (currentTheme === 'dark' ? '#121211' : '#FBFBF9');
+        const cardSurface = currentTheme === 'blue' ? '#121D36' : (currentTheme === 'dark' ? '#1A1918' : '#FFFFFF');
+        const crackStroke = currentTheme === 'blue' ? 'rgba(237, 242, 252, 0.55)' : (currentTheme === 'dark' ? 'rgba(242, 240, 234, 0.62)' : 'rgba(20, 20, 19, 0.48)');
+        const fineCrackStroke = currentTheme === 'blue' ? 'rgba(79, 142, 247, 0.55)' : (currentTheme === 'dark' ? 'rgba(217, 107, 67, 0.45)' : 'rgba(194, 89, 52, 0.42)');
+
+        const numRays = 26;
+        const maxRadius = Math.hypot(Math.max(impactX, W - impactX), Math.max(impactY, H - impactY)) * 1.12;
+        const ringRadii = [16, 42, 85, 145, 230, 350, 520, 760, maxRadius];
+
+        const rayAngles = [];
+        for (let i = 0; i < numRays; i++) {
+          const baseAngle = (i / numRays) * Math.PI * 2;
+          const jitter = ((Math.random() - 0.5) * (Math.PI * 2)) / (numRays * 1.6);
+          rayAngles.push(baseAngle + jitter);
+        }
+        rayAngles.sort((a, b) => a - b);
+
+        const ringNodes = ringRadii.map((r, rIdx) => {
+          return rayAngles.map((ang) => {
+            const radJitter = rIdx === 0 ? 2 : r * (0.88 + Math.random() * 0.24);
+            const angJitter = ang + (Math.random() - 0.5) * 0.045;
+            return {
+              x: impactX + Math.cos(angJitter) * radJitter,
+              y: impactY + Math.sin(angJitter) * radJitter,
+            };
+          });
+        });
+
+        const shards = [];
+        for (let rIdx = 0; rIdx < ringNodes.length - 1; rIdx++) {
+          for (let aIdx = 0; aIdx < numRays; aIdx++) {
+            const nextA = (aIdx + 1) % numRays;
+            const p1 = ringNodes[rIdx][aIdx];
+            const p2 = ringNodes[rIdx][nextA];
+            const p3 = ringNodes[rIdx + 1][nextA];
+            const p4 = ringNodes[rIdx + 1][aIdx];
+
+            const cx = (p1.x + p2.x + p3.x + p4.x) / 4;
+            const cy = (p1.y + p2.y + p3.y + p4.y) / 4;
+            const distFromImpact = Math.hypot(cx - impactX, cy - impactY);
+            const angleFromImpact = Math.atan2(cy - impactY, cx - impactX);
+
+            const impulse = Math.max(0.8, 5.5 - distFromImpact / 140);
+            shards.push({
+              pts: [p1, p2, p3, p4],
+              cx,
+              cy,
+              x: 0,
+              y: 0,
+              vx: Math.cos(angleFromImpact) * impulse * (0.6 + Math.random() * 0.9) + (Math.random() - 0.5) * 2.2,
+              vy: Math.sin(angleFromImpact) * impulse * 0.55 - (1.2 + Math.random() * 2.2),
+              gravity: 0.42 + Math.random() * 0.28,
+              rot: 0,
+              vRot: (Math.random() - 0.5) * 0.085,
+              delay: Math.min(14, Math.floor(distFromImpact / 65)),
+              fill: (rIdx + aIdx) % 3 === 0 ? cardSurface : bgSurface,
+              alpha: 0.96,
+            });
+          }
+        }
+
+        function drawCrackNetwork(progress) {
+          ctx.clearRect(0, 0, W, H);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(impactX, impactY, 8 * Math.min(1, progress * 2), 0, Math.PI * 2);
+          ctx.fillStyle = currentTheme === 'blue' ? '#EDF2FC' : (currentTheme === 'dark' ? '#F2F0EA' : '#141413');
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(impactX, impactY, 18 * Math.min(1, progress * 1.5), 0, Math.PI * 2);
+          ctx.strokeStyle = fineCrackStroke;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          const visibleRings = Math.max(2, Math.ceil(ringNodes.length * progress));
+          ctx.strokeStyle = crackStroke;
+          ctx.lineWidth = 1.1;
+
+          for (let aIdx = 0; aIdx < numRays; aIdx++) {
+            ctx.beginPath();
+            ctx.moveTo(impactX, impactY);
+            for (let rIdx = 0; rIdx < visibleRings; rIdx++) {
+              ctx.lineTo(ringNodes[rIdx][aIdx].x, ringNodes[rIdx][aIdx].y);
+            }
+            ctx.stroke();
+          }
+
+          for (let rIdx = 0; rIdx < visibleRings - 1; rIdx++) {
+            ctx.beginPath();
+            for (let aIdx = 0; aIdx <= numRays; aIdx++) {
+              const node = ringNodes[rIdx][aIdx % numRays];
+              if (aIdx === 0) ctx.moveTo(node.x, node.y);
+              else ctx.lineTo(node.x, node.y);
+            }
+            ctx.strokeStyle = rIdx < 3 ? fineCrackStroke : crackStroke;
+            ctx.lineWidth = rIdx < 2 ? 1.25 : 0.85;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        let crackStart = null;
+        const crackDuration = 280;
+
+        function animateCracks(ts) {
+          if (!crackStart) crackStart = ts;
+          const elapsed = ts - crackStart;
+          const progress = Math.min(1, elapsed / crackDuration);
+          drawCrackNetwork(progress);
+
+          if (progress < 1) {
+            requestAnimationFrame(animateCracks);
+          } else {
+            gateState = 'shattering';
+            mount3DViewportTo(main3dSlot);
+            introGate.classList.add('shattering');
+            if (introContentWrapper) introContentWrapper.style.opacity = '0';
+            document.body.classList.remove('intro-locked');
+            animateFallingShards();
+          }
+        }
+
+        let frameCount = 0;
+        function animateFallingShards() {
+          frameCount++;
+          ctx.clearRect(0, 0, W, H);
+          let activeShards = 0;
+
+          for (let i = 0; i < shards.length; i++) {
+            const s = shards[i];
+            if (frameCount > s.delay) {
+              s.vy += s.gravity;
+              s.x += s.vx;
+              s.y += s.vy;
+              s.rot += s.vRot;
+              if (s.cy + s.y > H * 0.75) {
+                s.alpha = Math.max(0, s.alpha - 0.032);
+              }
+            }
+
+            if (s.alpha <= 0.01 || s.cy + s.y > H + 260) continue;
+            activeShards++;
+
+            ctx.save();
+            ctx.translate(s.cx + s.x, s.cy + s.y);
+            ctx.rotate(s.rot);
+            ctx.globalAlpha = s.alpha;
+
+            ctx.beginPath();
+            for (let p = 0; p < s.pts.length; p++) {
+              const px = s.pts[p].x - s.cx;
+              const py = s.pts[p].y - s.cy;
+              if (p === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+
+            ctx.fillStyle = s.fill;
+            ctx.fill();
+
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = crackStroke;
+            ctx.stroke();
+
+            if (Math.abs(s.rot) > 0.08) {
+              ctx.strokeStyle = fineCrackStroke;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+
+            ctx.restore();
+          }
+
+          if (activeShards > 0 && frameCount < 110) {
+            requestAnimationFrame(animateFallingShards);
+          } else {
+            ctx.clearRect(0, 0, W, H);
+            introGate.classList.add('hidden-gate');
+            gateState = 'unlocked';
+          }
+        }
+
+        requestAnimationFrame(animateCracks);
+      }
+
+      if (introGate) {
+        introGate.addEventListener('click', (e) => {
+          if (didDrag3D) {
+            didDrag3D = false;
+            return;
+          }
+          if (e.target.closest('button')) return;
+          triggerBulletShatter(e.clientX, e.clientY);
+        });
+      }
+
+      if (replayIntroBtn && introGate) {
+        replayIntroBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          gateState = 'locked';
+          introGate.classList.remove('hidden-gate', 'shattering');
+          if (introContentWrapper) introContentWrapper.style.opacity = '1';
+          document.body.classList.add('intro-locked');
+          mount3DViewportTo(intro3dSlot);
+        });
+      }
+
+      /* -----------------------------------------------------------
+         2. Pure Geometric 3D Tilt on Hover Boxes (Zero Cursor Glow)
+      ----------------------------------------------------------- */
+      const tiltBoxes = document.querySelectorAll('.tilt-box');
+      tiltBoxes.forEach((box) => {
+        box.addEventListener('mousemove', (e) => {
+          const rect = box.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateX = (-y * 7).toFixed(2);
+          const rotateY = (x * 7).toFixed(2);
+          box.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+        });
+
+        box.addEventListener('mouseleave', () => {
+          box.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      /* -----------------------------------------------------------
+         3. Seamlessly Blended Interactive Three.js 3D Sculpture
+      ----------------------------------------------------------- */
+      const viewport = document.getElementById('three-viewport');
+      if (viewport && typeof THREE !== 'undefined') {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          38,
+          viewport.clientWidth / Math.max(1, viewport.clientHeight),
+          0.1,
+          100
+        );
+        camera.position.set(0, 0.15, 6.2);
+
+        const renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        renderer.setClearColor(0x000000, 0);
+        viewport.appendChild(renderer.domElement);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff8ef, 0.95);
+        keyLight.position.set(5, 7, 6);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xdbe4ff, 0.45);
+        rimLight.position.set(-6, -4, -5);
+        scene.add(rimLight);
+
+        const sculptureGroup = new THREE.Group();
+        scene.add(sculptureGroup);
+
+        const knotGeo = new THREE.TorusKnotGeometry(1.15, 0.34, 140, 20, 2, 3);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x262523,
+          roughness: 0.42,
+          metalness: 0.18,
+          flatShading: true,
+        });
+        const knotMesh = new THREE.Mesh(knotGeo, coreMat);
+        sculptureGroup.add(knotMesh);
+
+        const cageGeo = new THREE.IcosahedronGeometry(2.05, 1);
+        const cageEdges = new THREE.EdgesGeometry(cageGeo);
+        const wireMat = new THREE.LineBasicMaterial({
+          color: 0xC25934,
+          transparent: true,
+          opacity: 0.72,
+        });
+        const cageLines = new THREE.LineSegments(cageEdges, wireMat);
+        sculptureGroup.add(cageLines);
+
+        const ringGeo = new THREE.TorusGeometry(2.42, 0.015, 12, 120);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0x8F8C82,
+        });
+        const orbitalRing = new THREE.Mesh(ringGeo, ringMat);
+        orbitalRing.rotation.x = Math.PI / 3;
+        orbitalRing.rotation.y = Math.PI / 6;
+        sculptureGroup.add(orbitalRing);
+
+        threeSceneMaterials = { coreMat, wireMat, ringMat };
+
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let prevX = 0;
+        let prevY = 0;
+        let targetRotX = 0.25;
+        let targetRotY = 0.4;
+        let currentRotX = 0.25;
+        let currentRotY = 0.4;
+        let targetZoom = 6.2;
+        let currentZoom = 6.2;
+
+        viewport.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          didDrag3D = false;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 5) {
+            didDrag3D = true;
+          }
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          targetRotY += dx * 0.008;
+          targetRotX += dy * 0.008;
+        });
+
+        viewport.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDragging = true;
+            didDrag3D = false;
+            dragStartX = e.touches[0].clientX;
+            dragStartY = e.touches[0].clientY;
+            prevX = e.touches[0].clientX;
+            prevY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', (e) => {
+          if (!isDragging || e.touches.length !== 1) return;
+          if (Math.hypot(e.touches[0].clientX - dragStartX, e.touches[0].clientY - dragStartY) > 5) {
+            didDrag3D = true;
+          }
+          const dx = e.touches[0].clientX - prevX;
+          const dy = e.touches[0].clientY - prevY;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+          targetRotY += dx * 0.009;
+          targetRotX += dy * 0.009;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', () => {
+          isDragging = false;
+        });
+
+        viewport.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          targetZoom += e.deltaY * 0.003;
+          targetZoom = Math.max(4.0, Math.min(8.5, targetZoom));
+        }, { passive: false });
+
+        const wireframeBtn = document.getElementById('toggle-wireframe');
+        let wireframeMode = false;
+        if (wireframeBtn) {
+          wireframeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            wireframeMode = !wireframeMode;
+            coreMat.wireframe = wireframeMode;
+            wireframeBtn.textContent = `WIREFRAME: ${wireframeMode ? 'ON' : 'OFF'}`;
+          });
+        }
+
+        const reset3dBtn = document.getElementById('reset-3d-view');
+        if (reset3dBtn) {
+          reset3dBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            targetRotX = 0.25;
+            targetRotY = 0.4;
+            targetZoom = 6.2;
+          });
+        }
+
+        window.addEventListener('resize', () => {
+          if (!viewport.clientWidth || !viewport.clientHeight) return;
+          camera.aspect = viewport.clientWidth / viewport.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+        });
+
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          if (!isDragging) {
+            targetRotY += 0.0032;
+          }
+          currentRotX += (targetRotX - currentRotX) * 0.08;
+          currentRotY += (targetRotY - currentRotY) * 0.08;
+          currentZoom += (targetZoom - currentZoom) * 0.08;
+
+          sculptureGroup.rotation.x = currentRotX;
+          sculptureGroup.rotation.y = currentRotY;
+          cageLines.rotation.y -= 0.0018;
+          orbitalRing.rotation.z += 0.0022;
+          camera.position.z = currentZoom;
+
+          renderer.render(scene, camera);
+        }
+
+        animate3D();
+      }
+
+      /* -----------------------------------------------------------
+         4. Top Navigation Links, Scroll Spy & Reveal Observers
+      ----------------------------------------------------------- */
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sectionIds = ['about', 'projects', 'sketchfab', 'connect'];
+      const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+      function setActiveNav(id) {
+        navLinks.forEach((link) => {
+          if (link.dataset.target === id) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const target = link.dataset.target;
+          const sec = document.getElementById(target);
+          if (sec) {
+            setActiveNav(target);
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      const readingBar = document.getElementById('reading-bar');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (readingBar && maxScroll > 0) {
+          readingBar.style.width = `${(scrollTop / maxScroll) * 100}%`;
+        }
+
+        const marker = scrollTop + window.innerHeight * 0.35;
+        let current = sectionEls[0];
+        for (const sec of sectionEls) {
+          if (sec.offsetTop <= marker) {
+            current = sec;
+          }
+        }
+        if (current) {
+          setActiveNav(current.id);
+        }
+      }, { passive: true });
+
+      const revealEls = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      /* -----------------------------------------------------------
+         5. Universal File Viewer Tabs & Copy Toast
+      ----------------------------------------------------------- */
+      const inspectorSamples = {
+        python: {
+          meta: 'UTF-8 • Sandboxed Worker + Interactive REPL',
+          code: `# Universal File Viewer — Sandboxed Worker + REPL
+def inspect_capabilities(formats: int = 212) -> dict:
+    return {
+        "supported_formats": formats,
+        "runtimes": ["Python", "JavaScript", "Lua", "Ruby"],
+        "3d_viewport": [".glb", ".gltf", ".fbx", ".obj"],
+        "readers": ["EPUB", "PDF", "Manga RTL"],
+        "uploads_or_tracking": False
+    }
+
+print(inspect_capabilities())`,
+        },
+        json: {
+          meta: 'UTF-8 • Formatted JSON Inspector',
+          code: `{
+  "application": "Universal File Viewer",
+  "developer": "Ishaan Russel",
+  "liveUrl": "https://ishaanrussel.github.io/universal-viewer/",
+  "supportedFormats": 212,
+  "maxTabs": 12,
+  "themes": ["Light", "Warm", "Claude", "Claude Dark", "Dark Blue", "OLED Dark"],
+  "worksOffline": true,
+  "serverUploads": false
+}`,
+        },
+        csv: {
+          meta: 'UTF-8 • Built-In Offline Engines (4 Categories)',
+          code: `ENGINE            | CAPABILITIES                             | NETWORK
+------------------+------------------------------------------+----------------
+Code Sandbox      | Python, JS, Lua, Ruby + REPL & Stop      | Optional
+3D Viewport       | .glb, .gltf, .fbx, .obj (Matcap/Wire)    | Offline
+Reader & Notes    | EPUB, PDF, Manga RTL, Quotes, Scratchpad | Offline
+Media & Images    | WAV export, MKV->MP4, JPEG XL, Resize    | Offline`,
+        },
+      };
+
+      const inspectorTabs = document.querySelectorAll('.inspector-tab');
+      const inspectorCode = document.getElementById('inspector-code');
+      const inspectorMeta = document.getElementById('inspector-meta');
+
+      inspectorTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const sample = inspectorSamples[tab.dataset.tab];
+          if (!sample || !inspectorCode || !inspectorMeta) return;
+
+          inspectorTabs.forEach((t) => {
+            t.className = 'inspector-tab px-3 py-1 rounded text-xs font-mono bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-hairline)] cursor-pointer';
+          });
+          tab.className = 'inspector-tab px-3 py-1 rounded text-xs font-mono bg-[var(--text-ink)] text-[var(--bg-paper)] cursor-pointer';
+
+          inspectorCode.textContent = sample.code;
+          inspectorMeta.textContent = sample.meta;
+        });
+      });
+
+      const toastEl = document.getElementById('classic-toast');
+      const toastText = document.getElementById('classic-toast-text');
+      let toastTimer = null;
+
+      function triggerToast(message) {
+        if (!toastEl || !toastText) return;
+        toastText.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 2200);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.copyUrl;
+          if (!url) return;
+
+          const input = document.createElement('textarea');
+          input.value = url;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+
+          triggerToast(`Copied ${url.replace('https://', '')}`);
+          const label = btn.querySelector('.copy-label');
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = 'Copied';
+            setTimeout(() => {
+              label.textContent = orig;
+            }, 1600);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
