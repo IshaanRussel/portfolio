@@ -3,1090 +3,493 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ishaan Russel — Computer Science &amp; 3D Creative Technologist</title>
-  <meta name="description" content="Personal portfolio of Ishaan Russel — BSc (Hons) Computer Science student at Heriot-Watt University Dubai, systems programmer, and 3D artist.">
+  <title>Ishaan Russel — Computer Science & 3D Creative Technologist</title>
+  <meta name="description" content="Ishaan Russel — Year 2 BSc (Hons) Computer Science at Heriot-Watt University Dubai. Systems programmer in C & Python, real-time 3D in Unreal Engine 5, modeling & rigging in Blender, and offline-first browser tooling. Open to software engineering internships.">
+  <meta name="author" content="Ishaan Russel">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="Ishaan Russel — Computer Science & 3D Creative Technologist">
+  <meta property="og:description" content="Year 2 BSc Computer Science at Heriot-Watt Dubai. Systems programming, real-time 3D, offline-first browser tooling.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Fonts: Switzer + Sentient italic (OpenClaw pairing) + JetBrains Mono for code -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=sentient@400i&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg-paper: #121211;
-      --bg-surface: #1A1918;
-      --bg-subtle: #22211F;
-      --text-ink: #F2F0EA;
-      --text-muted: #AEABA3;
-      --border-hairline: #302F2C;
-      --border-strong: #48463F;
-      --accent-terracotta: #E07B53;
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.2);
-      --shadow-card-hover: 0 16px 34px rgba(0, 0, 0, 0.35);
-      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
-      --gutter: clamp(1rem, 5vw, 3rem);
-      --header-height: 4.5rem;
-    }
-
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg-paper: #FBFBF9;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F3F1EC;
-      --text-ink: #191918;
-      --text-muted: #5C5B57;
-      --border-hairline: #E4E2DC;
-      --border-strong: #C9C6BC;
-      --accent-terracotta: #AC4B2C;
-      --shadow-card: 0 2px 10px rgba(25, 25, 24, 0.035);
-      --shadow-card-hover: 0 14px 30px rgba(25, 25, 24, 0.08);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      background: var(--bg-paper);
-      color: var(--text-ink);
-      font: 100%/1.6 'Inter', system-ui, sans-serif;
-      scroll-behavior: smooth;
-      scrollbar-color: var(--border-strong) var(--bg-paper);
-      scrollbar-width: thin;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s, color 0.25s;
-    }
-
-    body, h1, h2, h3, p, pre { margin: 0; }
-    main { overflow-wrap: anywhere; }
-    main :where(section, :focus-visible) { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
-    h1, h2, h3 { color: var(--text-ink); font-family: var(--serif); font-weight: 400; line-height: 1.1; }
-    h1 { font-size: clamp(3rem, 7.45vw, 6rem); letter-spacing: -0.038em; line-height: 1.02; }
-    h2, h3 { text-wrap: balance; }
-    .section-heading h2 { font-size: clamp(2.125rem, 4vw, 3rem); letter-spacing: -0.025em; }
-    .classic-card :is(h2, h3) { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.018em; line-height: 1.18; margin-bottom: 0.75rem; }
-    p { color: var(--text-muted); }
-    strong { color: var(--text-ink); font-weight: 500; }
-    a { text-decoration: none; color: inherit; }
-    button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--accent-terracotta); outline-offset: 4px; }
-    ::selection { background: rgba(217, 107, 67, 0.28); }
-    .container { width: min(70rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
-    .icon {
-      width: 1rem;
-      height: 1rem;
-      flex: none;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Sticky positioning keeps the header's space in the layout when it slides away. */
-    .classic-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--bg-paper);
-      border-bottom: 1px solid var(--border-hairline);
-      transition: transform 0.23s ease, background-color 0.25s, border-color 0.25s;
-    }
-    .classic-header.is-hidden { transform: translateY(-100%); }
-    .classic-header.is-peeking { transform: none; }
-    .classic-header:has(:focus-visible) { transform: none; transition: none; }
-    .header-inner {
-      min-height: var(--header-height);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 1rem;
-    }
-    .brand, .classic-header nav, #theme-toggle { display: flex; align-items: center; }
-    .brand { justify-self: start; gap: 0.65rem; font: 500 1.375rem/1 var(--serif); letter-spacing: -0.025em; }
-    .brand .icon { color: var(--accent-terracotta); width: 1.45rem; height: 1.45rem; }
-    .classic-header nav { gap: clamp(1.25rem, 2.8vw, 2.5rem); font: 0.8125rem/1.4 var(--mono); }
-    .nav-link {
-      position: relative;
-      padding-block: 0.85rem;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
-    }
-    .nav-link:hover, .nav-link[aria-current] { color: var(--text-ink); }
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0.4rem;
-      height: 2px;
-      background-color: var(--accent-terracotta);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nav-link[aria-current]::after, .nav-link:hover::after { transform: scaleX(1); }
-    #theme-toggle {
-      justify-self: end;
-      gap: 0.5rem;
-      min-height: 2.375rem;
-      padding: 0 0.875rem;
-      font: 0.8125rem var(--mono);
-      border-radius: 0.5rem;
-    }
-    [data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
-    #reading-bar {
-      position: fixed;
-      inset: 0 0 auto;
-      height: 2px;
-      background-color: var(--accent-terracotta);
-      z-index: 60;
-      transform: scaleX(0);
-      transform-origin: left;
-      pointer-events: none;
-    }
-
-    /* Shared links, cards and section headings */
-    .actions, .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-    .btn-solid-primary, .btn-solid-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      border: 1px solid var(--border-hairline);
-      border-radius: 0.5rem;
-      padding: 0.75rem 1.125rem;
-      min-height: 2.75rem;
-      font: 500 0.75rem/1.5 var(--mono);
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
-    }
-    .btn-solid-primary { background-color: var(--text-ink); color: var(--bg-paper); border-color: var(--text-ink); }
-    .btn-solid-secondary { background-color: var(--bg-surface); color: var(--text-ink); border-color: var(--border-strong); }
-    .btn-solid-primary:hover { background-color: var(--accent-terracotta); border-color: var(--accent-terracotta); }
-    .btn-solid-secondary:hover { border-color: var(--text-muted); background-color: var(--bg-subtle); }
-    .text-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; color: var(--accent-terracotta); font: 0.75rem/1.5 var(--mono); }
-    .text-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-    .classic-card {
-      padding: clamp(1.25rem, 2.25vw, 1.875rem);
-      font-size: 0.875rem;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 0.8rem;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s,
-                  box-shadow 0.35s, background-color 0.25s;
-    }
-    .classic-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-card-hover); }
-    .subtle-box, .tags span {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      border-radius: 0.5rem;
-    }
-    .tags { gap: 0.5rem; font: 0.75rem/1.4 var(--mono); }
-    .tags span { border-radius: 0.25rem; padding: 0.25rem 0.6rem; }
-    .eyebrow, .card-label {
-      color: var(--accent-terracotta);
-      font: 500 0.75rem/1.5 var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-    }
-    .card-label { display: flex; align-items: center; gap: 0.7rem; letter-spacing: 0.06em; margin-bottom: 1.15rem; }
-    .card-label .icon { width: 1.25rem; height: 1.25rem; }
-    main > * + * { margin-top: clamp(4.5rem, 9vw, 8rem); }
-    .section-heading {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: end;
-      gap: 1rem;
-      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-    }
-    .section-heading .eyebrow { margin-bottom: 0.7rem; }
-    .card-grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
-    .card-grid .classic-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
-    .card-grid .tags { border-top: 1px solid var(--border-hairline); padding-top: 1rem; }
-
-    /* About */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
-      gap: clamp(1.25rem, 3vw, 3rem);
-      align-items: center;
-      padding-block: clamp(2rem, 2.6vw, 3rem) clamp(2.25rem, 3.2vw, 3.5rem);
-    }
-    .hero .eyebrow { margin-bottom: 1.5rem; }
-    .bio { margin-block: 0.75rem 1.85rem; font-size: clamp(1rem, 1.45vw, 1.125rem); line-height: 1.65; }
-    .bio span { color: var(--text-ink); }
-    #main-3d-slot { width: min(100%, 32rem); justify-self: center; }
-    #three-viewport { aspect-ratio: 1.1; }
-    #three-viewport canvas, #three-viewport svg { width: 100%; height: 100%; display: block; }
-    #three-viewport canvas { touch-action: pan-y pinch-zoom; cursor: grab; }
-    #three-viewport canvas:active { cursor: grabbing; }
-    #three-controls {
-      margin-top: -0.5rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      column-gap: clamp(0.75rem, 1.8vw, 1.5rem);
-      color: var(--text-muted);
-      font: 0.75rem/1.5 var(--mono);
-    }
-    #three-controls[hidden] { visibility: hidden; }
-    #three-controls > * { display: flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; }
-    #three-controls button:hover { color: var(--text-ink); text-decoration: underline; text-underline-offset: 0.3rem; }
-    #three-controls [aria-pressed="true"] { color: var(--accent-terracotta); }
-    .disciplines { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-    /* Featured project */
-    .spotlight { padding: clamp(1rem, 3vw, 2.5rem); }
-    .spotlight h3 { font-size: clamp(1.875rem, 3vw, 2.25rem); margin-block: 1.25rem 1rem; }
-    .spotlight .tags { color: var(--text-muted); }
-    .tags .featured { background: var(--accent-terracotta); color: var(--bg-paper); border-color: transparent; font-weight: 500; }
-    .project-content {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: center;
-      gap: clamp(1.75rem, 3vw, 2.5rem);
-      font-size: 1rem;
-    }
-    .features, .feature-matrix { display: grid; font-size: 0.75rem; }
-    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
-    .features > div { padding: 0.875rem; }
-    .features p:first-child, .feature-matrix p:first-child { font: 500 0.75rem/1.5 var(--mono); margin-bottom: 0.375rem; }
-    .features p:first-child { color: var(--accent-terracotta); }
-    .feature-matrix {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border-hairline);
-    }
-    .feature-matrix p:first-child { color: var(--text-ink); }
-    .inspector { padding: clamp(0.75rem, 1.5vw, 1rem); color: var(--text-muted); font: 0.6875rem/1.5 var(--mono); }
-    .inspector-header, .inspector-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .inspector-header { padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-strong); }
-    .inspector-header span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .inspector-header span:last-child { flex: none; color: var(--accent-terracotta); }
-    #inspector-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0.75rem; }
-    .inspector-tab {
-      font-size: 0.75rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 0.25rem;
-      padding: 0.5rem 0.625rem;
-    }
-    .inspector-tab .compact { display: none; }
-    .inspector-tab[aria-pressed="true"] { background: var(--text-ink); color: var(--bg-paper); }
-    .inspector pre {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 0.5rem;
-      padding: 0.875rem;
-      font: 0.75rem/1.65 var(--mono);
-      min-height: 16rem;
-      overflow-x: auto;
-    }
-    #inspector-code { color: var(--text-ink); font-family: inherit; }
-    .inspector-footer { flex-wrap: wrap; margin-top: 0.75rem; }
-
-    /* 3D work, socials and footer */
-    #sketchfab .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .socials { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .socials .classic-card { padding: 1.5rem; }
-    .socials .card-label { margin-bottom: 0.75rem; }
-    .socials h3 { margin-bottom: 0.5rem; }
-    .social-url { font: 0.75rem/1.5 var(--mono); margin-bottom: 0.75rem; }
-    .socials .actions { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
-    .socials a { gap: 0.375rem; font: 500 0.8125rem/1.4 'Inter', system-ui, sans-serif; }
-    .socials .actions > * { padding-inline: 0.625rem; }
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      border-top: 1px solid var(--border-hairline);
-      padding: 2.5rem 0 4rem;
-      font: 0.75rem/1.6 var(--mono);
-    }
-    footer span { display: block; color: var(--text-ink); font: 500 1.25rem/1.6 var(--serif); }
-    #classic-toast {
-      position: fixed;
-      z-index: 50;
-      right: var(--gutter);
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      max-width: calc(100% - 2 * var(--gutter));
-      padding: 0.75rem 1rem;
-      border-radius: 0.5rem;
-      background: var(--text-ink);
-      color: var(--bg-paper);
-      font: 0.75rem/1.5 var(--mono);
-      overflow-wrap: anywhere;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(0.75rem);
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    #classic-toast.is-visible { opacity: 1; transform: none; }
-
-    @media (max-width: 72rem) {
-      .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 66rem) {
-      .project-content { grid-template-columns: minmax(0, 1fr); }
-      .feature-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero .extra-label { display: none; }
-    }
-    @media (max-width: 56rem) {
-      .nav-extra { display: none; }
-      .disciplines { grid-template-columns: 1fr; }
-      .hero .actions > * { padding-inline: 0.75rem; }
-      #three-controls { font-size: 0.6875rem; column-gap: 0.75rem; }
-      #three-controls > * { gap: 0.3rem; }
-      #three-controls .icon { width: 0.875rem; }
-    }
-    @media (max-width: 47.99rem) {
-      :root { --header-height: 6.25rem; }
-      .header-inner { grid-template-columns: 1fr auto; gap: 0; padding-top: 0.5rem; }
-      .classic-header nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0.25rem; font-size: 0.75rem; }
-      #theme-toggle { min-height: 2.75rem; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-      .hero .eyebrow { margin-bottom: 1.2rem; }
-      h1 { font-size: clamp(2.625rem, 14.5vw, 4.5rem); }
-      .bio { margin-block: 0.75rem 1.5rem; }
-      #main-3d-slot { max-width: 24rem; }
-      #sketchfab .card-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 39rem) {
-      .hero .actions { gap: 0.5rem; }
-      .hero .actions > * { flex: auto; font-size: 0.6875rem; gap: 0.4rem; }
-      .feature-matrix, .features, .socials { grid-template-columns: 1fr; }
-      #inspector-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
-      .inspector-tab { min-height: 2.75rem; padding-inline: 0; }
-      .inspector-tab span { display: none; }
-      .inspector-tab .compact { display: inline; }
-    }
-    @media (max-width: 23rem) {
-      .nav-index, #three-controls .icon { display: none; }
-      .hero .eyebrow { font-size: 0.6875rem; letter-spacing: 0.1em; }
-      .hero .actions > *, .spotlight .actions > * { padding-inline: 0.5rem; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .reveal-section.is-visible { animation: reveal 0.55s ease-out; }
-      @keyframes reveal { from { opacity: 0; transform: translateY(1rem); } }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
-  <svg width="0" height="0" display="block" aria-hidden="true">
-    <symbol id="cube" viewBox="0 0 24 24">
-      <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" />
-    </symbol>
-    <symbol id="external" viewBox="0 0 24 24">
-      <path d="M5 19 19 5M6 5h13v13" />
-    </symbol>
-  </svg>
-  <div id="reading-bar" aria-hidden="true"></div>
-  <header class="classic-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <svg class="icon" aria-hidden="true"><use href="#cube" /></svg>
-        Portfolio
+<body>
+  <div class="reading-bar" id="reading-bar" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ========== TOPBAR ========== -->
+  <header class="site-topbar" id="site-topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Ishaan Russel — home" data-magnetic>
+        <span class="brand-mark">IR</span>
+        <span class="brand-name"><b>Ishaan Russel</b> <span>· Portfolio</span></span>
       </a>
-      <nav aria-label="Primary navigation">
-        <a class="nav-link" href="#about" aria-current="location"><span class="nav-index">01. </span>About</a>
-        <a class="nav-link" href="#projects"><span class="nav-index">02. </span>Projects</a>
-        <a class="nav-link" href="#sketchfab"><span class="nav-index">03. </span>3D<span class="nav-extra"> &amp; Sketchfab</span></a>
-        <a class="nav-link" href="#connect"><span class="nav-index">04. </span>Socials</a>
+
+      <nav class="nav-desktop" aria-label="Sections">
+        <a href="#about" class="nav-link" data-magnetic>About</a>
+        <a href="#work" class="nav-link" data-magnetic>Work</a>
+        <a href="#modeling" class="nav-link" data-magnetic>3D</a>
+        <a href="#viewer" class="nav-link" data-magnetic>Viewer</a>
+        <a href="#connect" class="nav-link" data-magnetic>Connect</a>
       </nav>
-      <button id="theme-toggle" type="button" aria-label="Dark mode. Switch to light mode" class="btn-solid-secondary">
-        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z" />
-        </svg>
-        <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-        </svg>
-        <span id="theme-label">Dark</span>
-      </button>
+
+      <div class="topbar-tools">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme" data-magnetic>
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" class="nav-cta" data-magnetic>
+          GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section id="about">
-      <div class="hero">
+  <!-- Mobile drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile">
+    <a href="#about">About <span>01</span></a>
+    <a href="#work">Work <span>02</span></a>
+    <a href="#modeling">3D <span>03</span></a>
+    <a href="#viewer">Viewer <span>04</span></a>
+    <a href="#connect">Connect <span>05</span></a>
+    <div class="drawer-cta-row">
+      <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
+      <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener" class="nav-cta">LinkedIn</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <div class="hero-blob b2"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-eyebrow reveal"><span class="dot"></span> Open to software engineering internships · Dubai, UAE</p>
+        <h1 class="hero-title reveal d-1">
+          <span class="grad">Ishaan Russel.</span><br>
+          Building systems<br>and 3D worlds.
+        </h1>
+        <p class="hero-typewriter reveal d-2" id="typewriter" aria-live="off"></p>
+        <p class="hero-lede reveal d-3">
+          Year 2 <b>BSc (Hons) Computer Science</b> at Heriot-Watt University Dubai. I write deterministic, memory-aware software in <b>C &amp; Python</b>, build interactive real-time systems in <b>Unreal Engine 5</b>, and model, rig, and animate 3D assets in <b>Blender</b>. Shipped an offline-first browser tool that opens <b>212 file formats</b> without uploading a single byte.
+        </p>
+        <div class="hero-ctas reveal d-4">
+          <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>
+            Launch Universal Viewer
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#work" class="btn btn-ghost" data-magnetic>
+            See featured work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+        <div class="hero-chips reveal d-4">
+          <span class="chip">C</span>
+          <span class="chip">Python</span>
+          <span class="chip">Unreal Engine 5</span>
+          <span class="chip">Blender</span>
+          <span class="chip">Three.js / WebGL</span>
+          <span class="chip">Web Architecture</span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal d-2" aria-hidden="true">
+        <div class="hero-art-glow"></div>
+        <canvas id="hero-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-mask" id="marquee-mask">
+        <!-- duplicated by JS for seamless loop -->
+        <span class="marquee-item">C systems programming</span>
+        <span class="marquee-item">Python tooling</span>
+        <span class="marquee-item">Unreal Engine 5</span>
+        <span class="marquee-item">Blender · rigging</span>
+        <span class="marquee-item">PBR texturing</span>
+        <span class="marquee-item">Three.js / WebGL</span>
+        <span class="marquee-item">Offline-first web</span>
+        <span class="marquee-item">Sandboxed REPL</span>
+        <span class="marquee-item">212 file formats</span>
+        <span class="marquee-item">Clean architecture</span>
+      </div>
+    </div>
+
+    <!-- ========== ABOUT / COMPUTER SCIENCE ========== -->
+    <section class="section" id="about">
+      <div class="section-header reveal">
         <div>
-          <p class="eyebrow">01 / Computer Science &mdash; Dubai, UAE</p>
-          <h1>Ishaan Russel</h1>
-          <p class="bio">
-            Year 2 <strong>BSc (Hons) Computer Science</strong> student at Heriot-Watt University Dubai. I engineer clean systems software in <span>C&nbsp;&amp;&nbsp;Python</span>, build interactive game architectures in <span>Unreal Engine&nbsp;5</span>, and model, rig, and animate 3D assets in <span>Blender</span>.
-          </p>
-          <div class="actions">
-            <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-              <span><span class="extra-label">LAUNCH </span>UNIVERSAL VIEWER</span>
-              <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
-            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer" class="btn-solid-secondary">
-              <span>SKETCHFAB<span class="extra-label"> (@1SHXXN)</span></span>
-              <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
+          <p class="section-eyebrow">01 / Computer Science</p>
+          <h2 class="section-title">Engineering at every layer <em>of the stack</em>.</h2>
+          <p class="section-subhead">Three disciplines converge in my work — low-level systems programming, real-time 3D engine integration, and self-contained browser tooling. Each is built on a foundation of clean architecture, deterministic behaviour, and zero-bloat UX.</p>
+        </div>
+        <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" class="section-link" data-magnetic>
+          Source on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card tilt-box reveal" data-magnetic>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <p class="card-kicker">Systems &amp; Algorithms</p>
+          <h3 class="card-title">Low-Level Precision &amp; Logic</h3>
+          <p class="card-body">Writing deterministic, memory-aware software in C alongside rapid algorithmic tooling and automated data pipelines in Python with a focus on clean architecture, predictable runtime, and readable tests.</p>
+          <p class="card-tag">C · PYTHON · DATA STRUCTURES</p>
+        </article>
+
+        <article class="card tilt-box reveal d-1" data-magnetic>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </div>
+          <p class="card-kicker">Real-Time 3D &amp; Engines</p>
+          <h3 class="card-title">Interactive Worlds &amp; Rigged Assets</h3>
+          <p class="card-body">Modeling clean quad-topology meshes, rigging custom skeletal armatures, authoring PBR textures, and integrating modular gameplay systems inside Unreal Engine 5 with attention to performance budgets and engine conventions.</p>
+          <p class="card-tag">UNREAL 5 · BLENDER · PBR</p>
+        </article>
+
+        <article class="card tilt-box reveal d-2" data-magnetic>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <p class="card-kicker">Web &amp; Tooling</p>
+          <h3 class="card-title">Zero-Bloat Browser Utilities</h3>
+          <p class="card-body">Designing fast, self-contained browser applications that run locally without server dependencies — combining WebGL graphics, interactive UI physics, and client-side code execution in a single offline-ready bundle.</p>
+          <p class="card-tag">WEBGL · OFFLINE-FIRST · UI</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED WORK ========== -->
+    <section class="section" id="work">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-eyebrow">02 / Featured Work</p>
+          <h2 class="section-title">A privacy-first <em>universal file viewer</em>.</h2>
+        </div>
+        <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener" class="section-link" data-magnetic>
+          Open live app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+
+      <div class="feature-banner reveal">
+        <div class="feature-status"><span class="pulse-dot"></span> Featured project · Offline-first · Zero uploads</div>
+        <h3 class="feature-title">Universal File Viewer</h3>
+        <p class="feature-desc">
+          Opens <b>212 file formats</b> privately in the browser — files never leave the device, and nothing is uploaded, tracked, or sold. Even unknown formats open cleanly as text or hex views. Includes up to 12 remembered tabs, live HTML/CSS split previews, in-place editing, and 6 switchable themes.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <p class="stat-label">Formats</p>
+            <p class="stat-num" data-count="212">212</p>
+            <p class="stat-sub">Docs, EPUB/PDF, code, media &amp; hex fallback</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">REPL Languages</p>
+            <p class="stat-num" data-count="4">4</p>
+            <p class="stat-sub">Python, JS, Lua, Ruby — with kill-switch</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Themes</p>
+            <p class="stat-num" data-count="6">6</p>
+            <p class="stat-sub">Switchable, persisted across sessions</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Remembered Tabs</p>
+            <p class="stat-num" data-count="12">12</p>
+            <p class="stat-sub">Session restore without server state</p>
           </div>
         </div>
 
-        <div id="main-3d-slot">
-          <div id="three-viewport" role="img" aria-label="A sculpted trefoil knot in a geometric wire cage">
-            <!-- Static illustration until WebGL is available. -->
-            <svg viewBox="-240 -220 480 440" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="enamel" x2="0" y2="1">
-                  <stop offset=".15" stop-color="currentColor" />
-                  <stop offset=".5" stop-color="var(--border-strong)" />
-                  <stop offset=".86" stop-color="var(--text-muted)" />
-                </linearGradient>
-                <linearGradient id="shine" x2="0" y2="1">
-                  <stop offset=".16" stop-color="currentColor" />
-                  <stop offset=".85" stop-color="var(--text-muted)" />
-                </linearGradient>
-                <path id="under" d="M-55 32 C-99 -33 -90 -150 0 -150" stroke="url(#enamel)" />
-                <path id="over" d="M0 -150 C90 -150 99 -33 55 32" stroke="url(#shine)" />
-              </defs>
-              <g stroke-width="60" stroke-linecap="round" transform="rotate(-32)">
-                <use href="#under" /><use href="#under" transform="rotate(120)" /><use href="#under" transform="rotate(240)" />
-                <use href="#over" /><use href="#over" transform="rotate(120)" /><use href="#over" transform="rotate(240)" />
-              </g>
-              <path stroke="var(--accent-terracotta)" d="M0 -184 108 -149 175 -57 175 57 108 149 0 184 -108 149 -175 57 -175 -57 -108 -149Z M0 -184 175 -57 108 149 -108 149 -175 -57Z M0 184 175 57 108 -149 -108 -149 -175 57Z M0 -184 0 -70 108 -149M175 -57 66 -22 175 57M108 149 41 57 0 184 -41 57 -108 149M-175 57 -66 -22 -175 -57M-108 -149 0 -70 66 -22 41 57 -41 57 -66 -22 0 -70" />
-              <ellipse stroke="var(--text-muted)" stroke-width="2" rx="229" ry="64" transform="rotate(-36)" />
-            </svg>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Typical online viewer</th>
+              <th scope="col" class="compare-us">Universal File Viewer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>File privacy</td>
+              <td class="compare-no">Uploaded to remote servers</td>
+              <td class="compare-us compare-yes">Never leaves your device</td>
+            </tr>
+            <tr>
+              <td>Offline use</td>
+              <td class="compare-no">Requires internet connection</td>
+              <td class="compare-us compare-yes">Works fully offline after first load</td>
+            </tr>
+            <tr>
+              <td>Format coverage</td>
+              <td>5–20 common formats</td>
+              <td class="compare-us compare-yes">212 formats + hex fallback</td>
+            </tr>
+            <tr>
+              <td>Code execution</td>
+              <td class="compare-no">None</td>
+              <td class="compare-us compare-yes">Python, JS, Lua, Ruby sandbox</td>
+            </tr>
+            <tr>
+              <td>3D model viewport</td>
+              <td class="compare-no">Rarely supported</td>
+              <td class="compare-us compare-yes">.glb / .gltf / .fbx / .obj</td>
+            </tr>
+            <tr>
+              <td>Cost &amp; tracking</td>
+              <td class="compare-no">Ads, sign-ups, telemetry</td>
+              <td class="compare-us compare-yes">Free, no sign-up, zero telemetry</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="hero-ctas" style="margin-bottom:0;">
+          <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>
+            Launch the viewer
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>
+            Browse the source
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3D & MODELING ========== -->
+    <section class="section" id="modeling">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-eyebrow">03 / 3D &amp; Modeling</p>
+          <h2 class="section-title">Clean geometry, <em>rigged and ready</em>.</h2>
+          <p class="section-subhead">Every asset published to my Sketchfab profile is modeled in Blender with deliberate edge flow, non-overlapping UV islands, and skeletal rigs prepared for real-time engine import.</p>
+        </div>
+        <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener" class="section-link" data-magnetic>
+          View Sketchfab profile
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card tilt-box reveal" data-magnetic>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m3 12 9-9 9 9-9 9Z"/><path d="M12 3v18"/></svg>
           </div>
-          <div id="three-controls" hidden>
-            <span>
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3" /></svg>
-              DRAG TO ORBIT
+          <p class="card-kicker">Topology &amp; Rigging</p>
+          <h3 class="card-title">Clean Geometry &amp; Skeletal Armatures</h3>
+          <p class="card-body">Every asset is modeled in Blender with clean edge flow, non-overlapping UV islands, and custom skeletal rigs prepared for animation cycles and real-time game engine import. Quads-only topology keeps deformation predictable under any rig.</p>
+          <p class="card-tag">QUAD TOPOLOGY · UV · RIGGING</p>
+        </article>
+
+        <article class="card tilt-box reveal d-1" data-magnetic>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+          </div>
+          <p class="card-kicker">Shading &amp; Export</p>
+          <h3 class="card-title">PBR Materials &amp; Engine Integration</h3>
+          <p class="card-body">Authoring physically based albedo, metallic, roughness, and normal maps so models render consistently across Sketchfab's real-time WebGL viewport and Unreal Engine 5 scenes. Export settings are tuned per target engine to avoid rework.</p>
+          <p class="card-tag">PBR · UNREAL 5 · WEBGL EXPORT</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 3D VIEWER PANEL ========== -->
+    <section class="section" id="viewer">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-eyebrow">04 / Live 3D Viewer</p>
+          <h2 class="section-title">Drag to orbit <em>the sculpture</em>.</h2>
+          <p class="section-subhead">A live Three.js scene rendered on demand — drag to orbit, scroll to zoom, toggle wireframe, or reset the view. Pauses automatically when off-screen to save battery.</p>
+        </div>
+      </div>
+
+      <div class="viewer-shell reveal">
+        <div class="viewer-topbar">
+          <div class="viewer-topbar-left">
+            <span class="traffic" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>sculpture.viewport — three.js r128</span>
+          </div>
+          <span class="viewer-hint" style="margin-left:auto;">Drag · Scroll · Arrow keys</span>
+        </div>
+        <div id="three-viewport" role="img" aria-label="Interactive 3D sculpture — drag to orbit.">
+          <div class="viewer-empty">Initialising WebGL viewport…</div>
+        </div>
+        <div class="viewer-controls" id="three-controls" hidden>
+          <button class="viewer-btn" id="toggle-wireframe" type="button" aria-pressed="false" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+            WIREFRAME
+          </button>
+          <button class="viewer-btn" id="reset-3d-view" type="button" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            RESET VIEW
+          </button>
+          <span class="viewer-hint">Click the canvas first, then use arrow keys &amp; +/− to zoom.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NOW / STATUS ========== -->
+    <div class="now-strip reveal">
+      <div class="now-card">
+        <span class="now-status"><span class="dot"></span> Currently</span>
+        <p class="now-text">
+          Year 2 <b>BSc (Hons) Computer Science</b> at Heriot-Watt University Dubai — building <b>Universal File Viewer</b>, modeling for Sketchfab, and open to <b>software engineering &amp; technical art internships</b> for 2026.
+        </p>
+        <a href="#connect" class="btn btn-ghost" data-magnetic style="padding:.6rem 1rem;font-size:.82rem;">Get in touch →</a>
+      </div>
+    </div>
+
+    <!-- ========== CONNECT ========== -->
+    <section class="section" id="connect">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-eyebrow">05 / Connect</p>
+          <h2 class="section-title">Find me <em>elsewhere</em>.</h2>
+          <p class="section-subhead">The quickest ways to see what I'm building, what I'm shipping, and where I'm hanging out professionally.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="connect-card reveal" data-magnetic>
+          <div class="connect-card-head">
+            <span class="connect-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
             </span>
-            <button id="toggle-wireframe" type="button" aria-pressed="false">
-              <svg class="icon" aria-hidden="true"><use href="#cube" /></svg>
-              WIREFRAME
-            </button>
-            <button id="reset-3d-view" type="button">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.2 8M3 4v6h6" /></svg>
-              RESET VIEW
-            </button>
+            3D Portfolio
           </div>
-        </div>
-      </div>
-
-      <div class="card-grid disciplines">
-        <article class="tilt-box classic-card">
-          <div>
-            <p class="card-label">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6m-3-15-4 18" /></svg>
-              Systems &amp; Algorithms
-            </p>
-            <h2>Low-Level Precision &amp; Logic</h2>
-            <p>
-              Writing deterministic, memory-aware software in C alongside rapid algorithmic tooling and automated data pipelines in Python with a focus on clean architecture.
-            </p>
-          </div>
-          <div class="tags">
-            <span>C</span><span>Python</span><span>Data Structures</span>
+          <h3 class="connect-card-title">Sketchfab</h3>
+          <p class="connect-card-url">sketchfab.com/1shxxn</p>
+          <p class="connect-card-desc">Interactive 3D models, rigged characters, and hard-surface Blender assets — viewable in any browser.</p>
+          <div class="connect-card-actions">
+            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>Open ↗</a>
+            <button type="button" class="copy-btn" data-copy-url="https://sketchfab.com/1shxxn" data-magnetic>Copy</button>
           </div>
         </article>
 
-        <article class="tilt-box classic-card">
-          <div>
-            <p class="card-label">
-              <svg class="icon" aria-hidden="true"><use href="#cube" /></svg>
-              Real-Time 3D &amp; Engines
-            </p>
-            <h2>Interactive Worlds &amp; Rigged Assets</h2>
-            <p>
-              Modeling clean quad-topology meshes, rigging custom skeletal armatures, authoring PBR textures, and integrating modular gameplay systems inside Unreal Engine 5.
-            </p>
+        <article class="connect-card reveal d-1" data-magnetic>
+          <div class="connect-card-head">
+            <span class="connect-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            Web App
           </div>
-          <div class="tags">
-            <span>Unreal Engine 5</span><span>Blender</span><span>Rigging</span>
+          <h3 class="connect-card-title">Universal File Viewer</h3>
+          <p class="connect-card-url">ishaanrussel.github.io/universal-viewer</p>
+          <p class="connect-card-desc">Offline-first browser utility opening 212 formats privately, with sandboxed REPLs, 3D viewport, and media tools.</p>
+          <div class="connect-card-actions">
+            <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>Open ↗</a>
+            <button type="button" class="copy-btn" data-copy-url="https://ishaanrussel.github.io/universal-viewer/" data-magnetic>Copy</button>
           </div>
         </article>
 
-        <article class="tilt-box classic-card">
-          <div>
-            <p class="card-label">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 9h20M6 6.5h.01M9 6.5h.01" /></svg>
-              Web &amp; Tooling
-            </p>
-            <h2>Zero-Bloat Browser Utilities</h2>
-            <p>
-              Designing fast, self-contained browser applications that run locally without server dependencies, combining WebGL graphics, interactive UI physics, and client-side code execution.
-            </p>
+        <article class="connect-card reveal d-2" data-magnetic>
+          <div class="connect-card-head">
+            <span class="connect-card-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.9 18.6.5 12 .5Z"/></svg>
+            </span>
+            Repositories
           </div>
-          <div class="tags">
-            <span>JavaScript</span><span>Three.js</span><span>WebGL</span>
+          <h3 class="connect-card-title">GitHub</h3>
+          <p class="connect-card-url">github.com/ishaanrussel</p>
+          <p class="connect-card-desc">Source code, systems programming exercises, and web deployments — including this portfolio and the Universal File Viewer.</p>
+          <div class="connect-card-actions">
+            <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>Open ↗</a>
+            <button type="button" class="copy-btn" data-copy-url="https://github.com/ishaanrussel" data-magnetic>Copy</button>
+          </div>
+        </article>
+
+        <article class="connect-card reveal d-3" data-magnetic>
+          <div class="connect-card-head">
+            <span class="connect-card-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5ZM8 19H5V8h3v11Zm-1.5-12.3C5.8 6.7 5 5.9 5 4.9c0-1 .8-1.8 1.5-1.8s1.5.8 1.5 1.8c0 1-.7 1.8-1.5 1.8ZM20 19h-3v-5.6c0-1.4-.5-2.3-1.7-2.3-1 0-1.5.6-1.8 1.3-.1.2-.1.5-.1.8V19h-3V8h3v1.3c.4-.6 1.1-1.5 2.7-1.5 2 0 3.4 1.3 3.4 4V19Z"/></svg>
+            </span>
+            Network
+          </div>
+          <h3 class="connect-card-title">LinkedIn</h3>
+          <p class="connect-card-url">linkedin.com/in/ishaan-r-3284a0230</p>
+          <p class="connect-card-desc">Academic background, computer science milestones, internship availability, and professional network.</p>
+          <div class="connect-card-actions">
+            <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>Open ↗</a>
+            <button type="button" class="copy-btn" data-copy-url="https://www.linkedin.com/in/ishaan-r-3284a0230/" data-magnetic>Copy</button>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="projects" class="reveal-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">02 / Featured Work</p>
-          <h2>Vibecoded Applications &amp; Builds</h2>
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#top" class="brand" data-magnetic>
+            <span class="brand-mark">IR</span>
+            <span class="brand-name"><b>Ishaan Russel</b></span>
+          </a>
+          <p>Computer Science &amp; 3D Creative Technologist based in Dubai, UAE. Currently studying BSc (Hons) Computer Science at Heriot-Watt University and building offline-first browser tooling.</p>
         </div>
-        <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener noreferrer" class="btn-solid-secondary">
-          GITHUB.COM/ISHAANRUSSEL
-          <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-        </a>
-      </div>
-
-      <article class="classic-card spotlight">
-        <div class="project-content">
-          <div>
-            <div class="tags">
-              <span class="featured">FEATURED PROJECT</span>
-              <span>OFFLINE-FIRST &bull; ZERO UPLOADS</span>
-            </div>
-            <h3>Universal File Viewer</h3>
-            <p>
-              Opens <strong>212 file formats</strong> privately in your browser—files never leave your device, and nothing is uploaded, tracked, or sold. Even unknown formats open cleanly as text or hex views, complete with up to 12 remembered tabs, live HTML/CSS split previews, in-place editing, and 6 switchable themes.
-            </p>
-            <div class="features">
-              <div class="subtle-box">
-                <p>212 FORMATS</p>
-                <p>Docs, EPUB/PDF/manga readers, code, media &amp; hex fallback</p>
-              </div>
-              <div class="subtle-box">
-                <p>SANDBOXED REPL</p>
-                <p>Python, JS, Lua &amp; Ruby workers with loop kill-switch</p>
-              </div>
-              <div class="subtle-box">
-                <p>3D &amp; MEDIA TOOLS</p>
-                <p>.glb/.gltf/.fbx/.obj viewport, MKV-to-MP4 &amp; audio/image edits</p>
-              </div>
-            </div>
-            <div class="actions">
-              <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-                OPEN LIVE APP
-                <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-              </a>
-              <button type="button" data-copy-url="https://ishaanrussel.github.io/universal-viewer/" class="copy-btn btn-solid-secondary">
-                COPY URL
-              </button>
-            </div>
-          </div>
-
-          <div class="inspector subtle-box">
-            <div class="inspector-header">
-              <span>ishaanrussel.github.io/universal-viewer</span>
-              <span>LOCAL</span>
-            </div>
-            <div id="inspector-tabs" role="group" aria-label="Sample files">
-              <button type="button" data-tab="python" class="inspector-tab" aria-pressed="true"><span>sandbox_repl.py</span><span class="compact">PYTHON</span></button>
-              <button type="button" data-tab="json" class="inspector-tab" aria-pressed="false"><span>manifest.json</span><span class="compact">JSON</span></button>
-              <button type="button" data-tab="csv" class="inspector-tab" aria-pressed="false"><span>engines.csv</span><span class="compact">CSV</span></button>
-            </div>
-            <pre tabindex="0"><code id="inspector-code"># Universal File Viewer — Sandboxed Worker + REPL
-def inspect_capabilities(formats: int = 212) -&gt; dict:
-    return {
-        "supported_formats": formats,
-        "runtimes": ["Python", "JavaScript", "Lua", "Ruby"],
-        "3d_viewport": [".glb", ".gltf", ".fbx", ".obj"],
-        "readers": ["EPUB", "PDF", "Manga RTL"],
-        "uploads_or_tracking": False
-    }
-
-print(inspect_capabilities())</code></pre>
-            <div class="inspector-footer">
-              <span id="inspector-meta">UTF-8 &bull; Sandboxed Worker + Interactive REPL</span>
-              <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer" class="text-link">
-                Inspect your files <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-              </a>
-            </div>
-          </div>
+        <div class="footer-col">
+          <h4>Sections</h4>
+          <a href="#about" data-magnetic>About</a>
+          <a href="#work" data-magnetic>Work</a>
+          <a href="#modeling" data-magnetic>3D &amp; Modeling</a>
+          <a href="#viewer" data-magnetic>Live Viewer</a>
+          <a href="#connect" data-magnetic>Connect</a>
         </div>
-
-        <div class="feature-matrix">
-          <div>
-            <p>Reader &amp; Manga Modes</p>
-            <p>Continuous scroll, single/double spread, right-to-left manga, autoscroll, quote bookmarks &amp; persistent rich-text Notes.</p>
-          </div>
-          <div>
-            <p>Media &amp; Image Suite</p>
-            <p>Audio speed/gain &amp; WAV export, video frame capture, in-page MKV-to-MP4 repair, JPEG XL decoding &amp; image transforms.</p>
-          </div>
-          <div>
-            <p>Interactive 3D &amp; Live HTML</p>
-            <p>Orbit/pan/zoom .glb, .gltf, .fbx &amp; .obj models in shaded, matcap, or wireframe views; split-pane HTML/CSS live preview.</p>
-          </div>
-          <div>
-            <p>Offline &amp; Keyboard-First</p>
-            <p>Every format engine ships inside one offline file. Shortcuts for open, save, reader paging &amp; an offline/Spotify music dock.</p>
-          </div>
+        <div class="footer-col">
+          <h4>Work</h4>
+          <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener" data-magnetic>Universal File Viewer</a>
+          <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener" data-magnetic>Sketchfab Profile</a>
+          <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" data-magnetic>GitHub</a>
         </div>
-      </article>
-    </section>
-
-    <section id="sketchfab" class="reveal-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">03 / 3D &amp; Modeling</p>
-          <h2>Sketchfab &amp; 3D Asset Craft</h2>
-        </div>
-        <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-          SKETCHFAB.COM/1SHXXN
-          <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-        </a>
-      </div>
-
-      <div class="card-grid">
-        <article class="tilt-box classic-card">
-          <div>
-            <p class="card-label">Topology &amp; Rigging</p>
-            <h3>Clean Geometry &amp; Skeletal Armatures</h3>
-            <p>
-              Every asset published to my Sketchfab profile is modeled in Blender with clean edge flow, non-overlapping UV islands, and custom skeletal rigs prepared for animation cycles and real-time game engine import.
-            </p>
-          </div>
-          <div>
-            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer" class="text-link">
-              Inspect 3D Models in Browser <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="tilt-box classic-card">
-          <div>
-            <p class="card-label">Shading &amp; Export</p>
-            <h3>PBR Materials &amp; Engine Integration</h3>
-            <p>
-              Authoring physically based albedo, metallic, roughness, and normal maps so models render consistently across Sketchfab&rsquo;s real-time WebGL viewport and Unreal Engine 5 scenes.
-            </p>
-          </div>
-          <div>
-            <button type="button" data-copy-url="https://sketchfab.com/1shxxn" class="copy-btn text-link">Copy Sketchfab Profile URL</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="connect" class="reveal-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">04 / Connect</p>
-          <h2>Socials &amp; Websites</h2>
+        <div class="footer-col">
+          <h4>Network</h4>
+          <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener" data-magnetic>LinkedIn</a>
+          <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" data-magnetic>GitHub</a>
+          <a href="#top" data-magnetic>Back to top ↑</a>
         </div>
       </div>
-
-      <div class="card-grid socials">
-        <div class="tilt-box classic-card">
-          <div>
-            <span class="card-label">3D PORTFOLIO</span>
-            <h3>Sketchfab</h3>
-            <p class="social-url">sketchfab.com/1shxxn</p>
-            <p>
-              Interactive 3D models, rigged characters, and hard-surface Blender assets.
-            </p>
-          </div>
-          <div class="actions">
-            <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-              Visit Sketchfab <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
-            <button type="button" data-copy-url="https://sketchfab.com/1shxxn" aria-label="Copy Sketchfab Link" class="copy-btn btn-solid-secondary">
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <div class="tilt-box classic-card">
-          <div>
-            <span class="card-label">WEB APPLICATION</span>
-            <h3>Universal File Viewer</h3>
-            <p class="social-url">ishaanrussel.github.io/<wbr>universal-viewer</p>
-            <p>
-              Offline-first browser utility opening 212 formats privately with sandboxed code runners, 3D model viewports, and media tools.
-            </p>
-          </div>
-          <div class="actions">
-            <a href="https://ishaanrussel.github.io/universal-viewer/" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-              Open App <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
-            <button type="button" data-copy-url="https://ishaanrussel.github.io/universal-viewer/" aria-label="Copy Universal Viewer Link" class="copy-btn btn-solid-secondary">
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <div class="tilt-box classic-card">
-          <div>
-            <span class="card-label">REPOSITORIES</span>
-            <h3>GitHub</h3>
-            <p class="social-url">github.com/ishaanrussel</p>
-            <p>
-              Source code, systems programming exercises, and web deployments.
-            </p>
-          </div>
-          <div class="actions">
-            <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-              Visit GitHub <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
-            <button type="button" data-copy-url="https://github.com/ishaanrussel" aria-label="Copy GitHub Link" class="copy-btn btn-solid-secondary">
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <div class="tilt-box classic-card">
-          <div>
-            <span class="card-label">NETWORK</span>
-            <h3>LinkedIn</h3>
-            <p class="social-url">linkedin.com/in/<wbr>ishaan-r-3284a0230</p>
-            <p>
-              Academic background, computer science milestones, and professional network.
-            </p>
-          </div>
-          <div class="actions">
-            <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener noreferrer" class="btn-solid-primary">
-              Connect <svg class="icon" aria-hidden="true"><use href="#external" /></svg>
-            </a>
-            <button type="button" data-copy-url="https://www.linkedin.com/in/ishaan-r-3284a0230/" aria-label="Copy LinkedIn Link" class="copy-btn btn-solid-secondary">
-              Copy
-            </button>
-          </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Ishaan Russel · Dubai, UAE</span>
+        <div class="socials">
+          <a href="https://github.com/ishaanrussel" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.9 18.6.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/ishaan-r-3284a0230/" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5ZM8 19H5V8h3v11Zm-1.5-12.3C5.8 6.7 5 5.9 5 4.9c0-1 .8-1.8 1.5-1.8s1.5.8 1.5 1.8c0 1-.7 1.8-1.5 1.8ZM20 19h-3v-5.6c0-1.4-.5-2.3-1.7-2.3-1 0-1.5.6-1.8 1.3-.1.2-.1.5-.1.8V19h-3V8h3v1.3c.4-.6 1.1-1.5 2.7-1.5 2 0 3.4 1.3 3.4 4V19Z"/></svg>
+          </a>
+          <a href="https://sketchfab.com/1shxxn" target="_blank" rel="noopener" aria-label="Sketchfab" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0Zm6.5 13.5-6.5 4-6.5-4v-3l6.5 4 6.5-4v3Z"/></svg>
+          </a>
         </div>
       </div>
-    </section>
-
-    <footer>
-      <p><span>Ishaan Russel</span>BSc (Hons) Computer Science &mdash; Dubai, UAE</p>
-      <a class="text-link" href="#top">Back to top &uarr;</a>
     </footer>
   </main>
 
-  <div id="classic-toast" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeLabel = document.getElementById('theme-label');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let updateSceneTheme;
-
-    themeToggle.addEventListener('click', () => {
-      const dark = root.dataset.theme !== 'dark';
-      root.dataset.theme = dark ? 'dark' : 'light';
-      themeLabel.textContent = dark ? 'Dark' : 'Light';
-      themeToggle.setAttribute('aria-label', dark ? 'Dark mode. Switch to light mode' : 'Light mode. Switch to dark mode');
-      updateSceneTheme?.();
-    });
-
-    // Track travel in one direction so tiny trackpad movements don't flicker the header.
-    const header = document.querySelector('.classic-header');
-    const readingBar = document.getElementById('reading-bar');
-    const navLinks = Array.from(header.querySelectorAll('.nav-link'));
-    const sections = navLinks.map(link => document.querySelector(link.hash));
-    let activeLink = navLinks[0];
-    let previousY = window.scrollY;
-    let travel = 0;
-    let scrollQueued = false;
-
-    function updateScroll() {
-      scrollQueued = false;
-      const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
-      const y = Math.max(0, Math.min(window.scrollY, maxScroll));
-      const delta = y - previousY;
-      previousY = y;
-      travel = delta * travel < 0 ? delta : travel + delta;
-
-      const headerHeight = header.offsetHeight;
-      if (y <= headerHeight || travel <= -8) {
-        header.classList.remove('is-hidden');
-      } else if (travel >= 12) {
-        header.classList.add('is-hidden');
-      }
-
-      // Even in landscape, include the space reserved above anchor targets.
-      const marker = y + Math.max(headerHeight + 32, window.innerHeight * 0.35);
-      let current = navLinks[0];
-      sections.forEach((section, i) => {
-        if (section.offsetTop <= marker) current = navLinks[i];
-      });
-      if (maxScroll && y >= maxScroll - 1) current = navLinks[navLinks.length - 1];
-      if (current !== activeLink) {
-        activeLink.removeAttribute('aria-current');
-        current.setAttribute('aria-current', 'location');
-        activeLink = current;
-      }
-      readingBar.style.transform = `scaleX(${maxScroll ? y / maxScroll : 0})`;
-    }
-
-    function queueScrollUpdate() {
-      if (!scrollQueued) requestAnimationFrame(updateScroll);
-      scrollQueued = true;
-    }
-
-    // Reveal from the top 20px, then keep the entire bar available to the mouse.
-    window.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse') return;
-      if (event.clientY <= 20 && header.classList.contains('is-hidden')) {
-        header.classList.add('is-peeking');
-      } else if (header.classList.contains('is-peeking') && event.clientY > header.offsetHeight) {
-        header.classList.remove('is-peeking');
-      }
-    }, { passive: true });
-    root.addEventListener('pointerleave', () => header.classList.remove('is-peeking'));
-
-    window.addEventListener('scroll', queueScrollUpdate, { passive: true });
-    window.addEventListener('resize', queueScrollUpdate);
-    updateScroll();
-
-    if ('IntersectionObserver' in window && !reducedMotion.matches) {
-      const reveal = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          reveal.unobserve(entry.target);
-        });
-      });
-      document.querySelectorAll('.reveal-section').forEach(section => reveal.observe(section));
-    }
-
-    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)');
-    document.querySelectorAll('.tilt-box').forEach(box => {
-      box.addEventListener('mousemove', event => {
-        if (!canTilt.matches || reducedMotion.matches) return;
-        const rect = box.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        box.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-3px)`;
-      });
-      box.addEventListener('mouseleave', () => { box.style.transform = ''; });
-    });
-
-    // The portfolio is usable immediately, independently of the deferred Three.js download.
-    document.addEventListener('DOMContentLoaded', () => {
-      if (!window.THREE) return;
-      const viewport = document.getElementById('three-viewport');
-      const canvas = document.createElement('canvas');
-      const options = { antialias: true, alpha: true, stencil: false, powerPreference: 'low-power' };
-      const context = canvas.getContext('webgl2', options) || canvas.getContext('webgl', options);
-      if (!context) return; // Keep the static illustration on devices without WebGL.
-
-      const renderer = new THREE.WebGLRenderer({ canvas, context, ...options });
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-      const keyLight = new THREE.DirectionalLight(0xfff8ef, 0.64);
-      keyLight.position.set(-4, 6, 7);
-      const rimLight = new THREE.DirectionalLight(0xffe1cb, 0.6);
-      rimLight.position.set(5, -1, -4);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.42), keyLight, rimLight);
-
-      const sculptureGroup = new THREE.Group();
-      scene.add(sculptureGroup);
-      const knotGeo = new THREE.TorusKnotGeometry(1.15, 0.34, 160, 24, 2, 3);
-      const coreMat = new THREE.MeshStandardMaterial({ roughness: 0.54, metalness: 0.11, flatShading: true });
-      const cageEdges = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.05, 1));
-      const wireMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.75 });
-      const cageLines = new THREE.LineSegments(cageEdges, wireMat);
-      const ringMat = new THREE.MeshBasicMaterial();
-      const orbitalRing = new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.012, 8, 120), ringMat);
-      sculptureGroup.add(new THREE.Mesh(knotGeo, coreMat), cageLines, orbitalRing);
-
-      viewport.replaceChildren(canvas);
-      viewport.tabIndex = 0;
-      viewport.title = 'Drag to orbit. Click, then scroll to zoom. Or use the arrow keys and +/−.';
-      viewport.setAttribute('aria-description', viewport.title);
-      document.getElementById('three-controls').hidden = false;
-
-      let inView = !('IntersectionObserver' in window);
-      let drag = null;
-      let frameId = 0;
-      let previousTime = 0;
-
-      // Render on demand while dragging or in reduced-motion mode, and never offscreen.
-      function requestDraw() {
-        if (!frameId && inView && !document.hidden) frameId = requestAnimationFrame(draw);
-      }
-
-      function draw(time) {
-        frameId = 0;
-        if (!inView || document.hidden) return;
-        if (!drag && !reducedMotion.matches) {
-          requestDraw();
-          const elapsed = Math.min(time - previousTime, 50);
-          if (elapsed < 30) return;
-          sculptureGroup.rotation.y += elapsed * 0.00012;
-          cageLines.rotation.y -= elapsed * 0.00009;
-          orbitalRing.rotation.z += elapsed * 0.00011;
-        }
-        previousTime = time;
-        renderer.render(scene, camera);
-      }
-
-      if ('IntersectionObserver' in window) {
-        const visibility = new IntersectionObserver(([entry]) => {
-          inView = entry.isIntersecting;
-          requestDraw();
-        });
-        visibility.observe(viewport);
-      }
-      document.addEventListener('visibilitychange', requestDraw);
-      reducedMotion.addEventListener('change', requestDraw);
-
-      updateSceneTheme = () => {
-        const dark = root.dataset.theme === 'dark';
-        coreMat.color.setHex(dark ? 0xEAE6DC : 0x413E3A);
-        wireMat.color.setHex(dark ? 0xD96B43 : 0xC25934);
-        ringMat.color.setHex(dark ? 0x858177 : 0x8F8C82);
-        requestDraw();
-      };
-      updateSceneTheme();
-
-      function resizeSculpture() {
-        const { clientWidth: width, clientHeight: height } = viewport;
-        if (!width || !height) return;
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(width, height, false);
-        requestDraw();
-      }
-      resizeSculpture();
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(resizeSculpture).observe(viewport);
-      } else {
-        window.addEventListener('resize', resizeSculpture);
-      }
-
-      function resetView() {
-        sculptureGroup.rotation.set(0.24, -0.08, 0);
-        cageLines.rotation.y = 0;
-        orbitalRing.rotation.set(1.6, 0.5, 0);
-        camera.position.z = 7.65;
-        requestDraw();
-      }
-      resetView();
-      document.getElementById('reset-3d-view').addEventListener('click', resetView);
-      const wireframeBtn = document.getElementById('toggle-wireframe');
-      wireframeBtn.addEventListener('click', () => {
-        coreMat.wireframe = !coreMat.wireframe;
-        wireframeBtn.setAttribute('aria-pressed', String(coreMat.wireframe));
-        requestDraw();
-      });
-
-      viewport.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        drag = { x: event.clientX, y: event.clientY };
-        viewport.setPointerCapture(event.pointerId);
-      });
-      viewport.addEventListener('pointermove', event => {
-        if (!drag || !viewport.hasPointerCapture(event.pointerId)) return;
-        sculptureGroup.rotation.y += (event.clientX - drag.x) * 0.008;
-        sculptureGroup.rotation.x += (event.clientY - drag.y) * 0.008;
-        drag.x = event.clientX;
-        drag.y = event.clientY;
-        requestDraw();
-      });
-      viewport.addEventListener('lostpointercapture', () => {
-        drag = null;
-        requestDraw();
-      });
-
-      function zoom(delta) {
-        camera.position.z = Math.max(4, Math.min(10, camera.position.z + delta));
-        requestDraw();
-      }
-      viewport.addEventListener('wheel', event => {
-        // Don't trap page scrolling when the pointer just happens to be over the model.
-        if (document.activeElement !== viewport || event.ctrlKey) return;
-        const previousZ = camera.position.z;
-        zoom(event.deltaY * 0.003);
-        if (camera.position.z !== previousZ) event.preventDefault();
-      }, { passive: false });
-      viewport.addEventListener('keydown', event => {
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-        switch (event.key) {
-          case 'ArrowLeft': sculptureGroup.rotation.y -= 0.15; break;
-          case 'ArrowRight': sculptureGroup.rotation.y += 0.15; break;
-          case 'ArrowUp': sculptureGroup.rotation.x -= 0.15; break;
-          case 'ArrowDown': sculptureGroup.rotation.x += 0.15; break;
-          case '+': case '=': zoom(-0.5); break;
-          case '-': zoom(0.5); break;
-          default: return;
-        }
-        event.preventDefault();
-        requestDraw();
-      });
-    });
-
-    // Project inspector: use the initial HTML as the first sample, not a duplicate string.
-    const inspectorTabs = document.querySelectorAll('.inspector-tab');
-    const inspectorCode = document.getElementById('inspector-code');
-    const inspectorMeta = document.getElementById('inspector-meta');
-    const inspectorSamples = {
-      python: { meta: inspectorMeta.textContent, code: inspectorCode.textContent },
-      json: {
-        meta: 'UTF-8 • Formatted JSON Inspector',
-        code: `{
-  "application": "Universal File Viewer",
-  "developer": "Ishaan Russel",
-  "liveUrl": "https://ishaanrussel.github.io/universal-viewer/",
-  "supportedFormats": 212,
-  "maxTabs": 12,
-  "themeCount": 6,
-  "worksOffline": true,
-  "serverUploads": false
-}`,
-      },
-      csv: {
-        meta: 'UTF-8 • Built-In Offline Engines (4 Categories)',
-        code: `ENGINE            | CAPABILITIES                             | NETWORK
-------------------+------------------------------------------+----------------
-Code Sandbox      | Python, JS, Lua, Ruby + REPL & Stop      | Optional
-3D Viewport       | .glb, .gltf, .fbx, .obj (Matcap/Wire)    | Offline
-Reader & Notes    | EPUB, PDF, Manga RTL, Quotes, Scratchpad | Offline
-Media & Images    | WAV export, MKV->MP4, JPEG XL, Resize    | Offline`,
-      },
-    };
-
-    inspectorTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const sample = inspectorSamples[tab.dataset.tab];
-        inspectorTabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
-        inspectorCode.textContent = sample.code;
-        inspectorCode.parentElement.scrollLeft = 0;
-        inspectorMeta.textContent = sample.meta;
-      });
-    });
-
-    const toast = document.getElementById('classic-toast');
-    let toastTimer;
-    document.querySelectorAll('.copy-btn').forEach(button => {
-      button.addEventListener('click', async () => {
-        const url = button.dataset.copyUrl;
-        try {
-          await navigator.clipboard.writeText(url);
-        } catch {
-          // Some embedded browsers don't expose the async clipboard API.
-          const field = document.createElement('textarea');
-          field.value = url;
-          field.readOnly = true;
-          field.style.cssText = 'position:fixed;top:0;opacity:0';
-          document.body.appendChild(field);
-          field.select();
-          const copied = document.execCommand('copy');
-          field.remove();
-          button.focus({ preventScroll: true });
-          if (!copied) {
-            window.prompt('Copy this link:', url);
-            return;
-          }
-        }
-        toast.textContent = `Copied ${url.replace('https://', '')}`;
-        toast.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
-      });
-    });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
